@@ -18,7 +18,7 @@
     <div class="header-wrapper">
         <div class="top-bar">
             <a href="https://discord.gg/SpBXhHTqR" target="_blank" class="back-btn"><i class="mdi mdi-discord"></i> <span>Discord</span></a>
-            <div class="profile-avatar" id="loginBtn">
+            <div class="profile-avatar" id="loginBtn" role="button" tabindex="0">
                 <div class="profile-head">
                     <div class="profile-avatar-icon">
                         <i class="mdi mdi-account-circle"></i>
@@ -31,7 +31,7 @@
             </div>
         </div>
         <div class="header-widgets">
-            <div class="widget server-widget" id="copyIP">
+            <div class="widget server-widget" id="copyIP" role="button" tabindex="0">
                 <div class="widget-icon"><i class="mdi mdi-play-circle"></i></div>
                 <div class="widget-text">
                     <p class="widget-title">play.soulcity.fun</p>
@@ -70,24 +70,24 @@
                 </div>
             </div>
             <nav class="sidebar-nav">
-                <a href="javascript:void(0);" class="nav-item active" data-section="home">
+                <a href="#home" class="nav-item active" data-section="home">
                     <i class="mdi mdi-home"></i>
                     <span>Home</span>
                 </a>
                 <div class="nav-category">
                     <span class="category-label">Marketplace</span>
                 </div>
-                <a href="javascript:void(0);" class="nav-item" data-section="ranks">
+                <a href="#ranks" class="nav-item" data-section="ranks">
                     <i class="mdi mdi-shield-star"></i>
                     <span>Ranks</span>
                     <span class="nav-badge">5</span>
                 </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="keys">
+                <a href="#keys" class="nav-item" data-section="keys">
                     <i class="mdi mdi-key-variant"></i>
                     <span>Crate Keys</span>
                     <span class="nav-badge">4</span>
                 </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="items">
+                <a href="#items" class="nav-item" data-section="items">
                     <i class="mdi mdi-cube-outline"></i>
                     <span>Items</span>
                     <span class="nav-badge">3</span>
@@ -97,7 +97,7 @@
                     <i class="mdi mdi-discord"></i>
                     <span>Discord</span>
                 </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="policy">
+                <a href="#policy" class="nav-item" data-section="policy">
                     <i class="mdi mdi-file-document-outline"></i>
                     <span>Terms & Policy</span>
                 </a>
@@ -177,8 +177,8 @@
                         <p>Giftcard</p>
                     </div>
                     <div class="giftcard-body">
-                        <input type="text" placeholder="Enter giftcard code">
-                        <button class="btn btn-check">Check</button>
+                        <input type="text" id="giftcardInput" placeholder="Enter giftcard code">
+                        <button class="btn btn-check" id="giftcardCheck">Check</button>
                     </div>
                 </div>
             </section>
@@ -402,10 +402,10 @@
 
 <!-- CART SIDEBAR -->
 <div class="cart-overlay" id="cartOverlay"></div>
-<div class="cart-sidebar" id="cartSidebar">
+<div class="cart-sidebar" id="cartSidebar" role="dialog" aria-label="Shopping Cart">
     <div class="cart-header">
         <h3><i class="mdi mdi-cart"></i> Shopping Cart</h3>
-        <button class="cart-close" id="cartClose"><i class="mdi mdi-close"></i></button>
+        <button class="cart-close" id="cartClose" aria-label="Close cart"><i class="mdi mdi-close"></i></button>
     </div>
     <div class="cart-items" id="cartItems">
         <p class="cart-empty">Your cart is empty</p>
@@ -420,17 +420,17 @@
 </div>
 
 <!-- CART FLOATING BUTTON -->
-<button class="cart-float" id="cartFloat">
+<button class="cart-float" id="cartFloat" aria-label="Open shopping cart">
     <i class="mdi mdi-cart"></i>
     <span class="cart-count" id="cartCount">0</span>
 </button>
 
 <!-- LOGIN MODAL -->
-<div class="modal-overlay" id="loginModal">
+<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-label="Log in">
     <div class="modal">
         <div class="modal-header">
             <h3>Login to Continue</h3>
-            <button class="modal-close" id="modalClose"><i class="mdi mdi-close"></i></button>
+            <button class="modal-close" id="modalClose" aria-label="Close"><i class="mdi mdi-close"></i></button>
         </div>
         <div class="modal-body">
             <div class="platform-tabs">

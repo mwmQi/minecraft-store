@@ -13,6 +13,10 @@ body {
     overflow-x: hidden;
 }
 
+body.no-scroll {
+    overflow: hidden;
+}
+
 a {
     color: #5ba0d0;
     text-decoration: none;
@@ -751,6 +755,43 @@ a:hover {
     cursor: pointer;
     font-size: 16px;
     padding: 4px;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cart-qty-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #c5cdd5;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.cart-qty-btn:hover {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+}
+
+.cart-qty-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.cart-qty-note {
+    color: #6b7d8f;
+    font-size: 11px;
+    font-weight: 400;
 }
 
 .cart-footer {
