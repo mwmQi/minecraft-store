@@ -4,1628 +4,1628 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soul City | Official Store</title>
+    <meta name="description" content="Official Soul City Minecraft store. Ranks, crate keys and items with instant in-game delivery.">
+    <meta name="theme-color" content="#070b14">
     <style>
-/* ===== RESET & BASE ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ===== TOKENS ===== */
+:root {
+    --bg: #070b14;
+    --bg-2: #0b1220;
+    --surface: rgba(255, 255, 255, 0.035);
+    --surface-2: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text: #e6ebf2;
+    --text-2: #9aa6b8;
+    --text-3: #67728a;
+    --accent: #7c5cff;
+    --accent-2: #22d3ee;
+    --grad: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
+    --green: #4ade80;
+    --blue: #38bdf8;
+    --violet: #a78bfa;
+    --pink: #f472b6;
+    --gold: #fbbf24;
+    --red: #f87171;
+    --discord: #5865f2;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: 'Montserrat', sans-serif;
-    background: #0f1923;
-    color: #c5cdd5;
+    font-family: 'Montserrat', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
-a {
-    color: #5ba0d0;
-    text-decoration: none;
-    transition: color 0.2s;
-}
+body.locked { overflow: hidden; }
 
-a:hover {
-    color: #7db8e0;
-}
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { color: #67e8f9; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+input { font: inherit; }
 
-/* ===== HEADER SPLASH ===== */
-.header-splash {
-    position: relative;
-    height: 250px;
-    background: url('https://i.imgur.com/gXPCyVX.png') center/cover no-repeat;
-    z-index: 1;
-}
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
-.header-splash::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(transparent 0%, rgba(0,0,0,0.53) 30%, #131b28 100%);
-}
-
-/* ===== HEADER ===== */
-.main-header {
-    position: relative;
-    z-index: 10;
-    margin-top: -120px;
-}
-
-.header-wrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 0;
-}
-
-.back-btn {
-    color: #8a9bae;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    transition: color 0.2s;
-}
-
-.back-btn:hover {
-    color: #fff;
-}
-
-.profile-avatar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    transition: all 0.2s;
-}
-
-.profile-avatar:hover {
-    background: rgba(255,255,255,0.1);
-}
-
-.profile-avatar-icon {
-    font-size: 32px;
-    color: #5ba0d0;
-}
-
-.profile-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: #fff;
-}
-
-.profile-desc {
-    font-size: 11px;
-    color: #7a8b9e;
-}
-
-/* Header Widgets */
-.header-widgets {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 0;
-}
-
-.widget {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.widget:hover {
-    background: rgba(255,255,255,0.1);
-    transform: translateY(-2px);
-}
-
-.widget-icon {
-    font-size: 28px;
-    color: #5ba0d0;
-}
-
-.widget-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: #fff;
-}
-
-.widget-desc {
-    font-size: 11px;
-    color: #7a8b9e;
-}
-
-.widget-text a {
-    color: inherit;
-}
-
-.header-logo {
-    text-align: center;
-}
-
-.logo-img {
-    width: 120px;
-    height: 120px;
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    transition: transform 0.3s;
-}
-
-.logo-img:hover {
-    transform: scale(1.05);
-}
-
-/* ===== MAIN BODY ===== */
-.main-wrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.body-with-sidebar {
-    display: flex;
-    gap: 24px;
-    padding: 24px 0;
-}
-
-/* ===== SIDEBAR ===== */
-.sidebar {
-    width: 260px;
-    min-width: 260px;
-    position: sticky;
-    top: 80px;
-    align-self: flex-start;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.sidebar-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 18px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-}
-
-.logo-icon {
-    width: 42px;
-    height: 42px;
-    background: linear-gradient(135deg, #5ba0d0, #4a8fba);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 16px;
-    color: #fff;
-    flex-shrink: 0;
-}
-
-.logo-text h3 {
-    font-size: 15px;
-    font-weight: 700;
-    color: #fff;
-    margin: 0;
-    line-height: 1.2;
-}
-
-.logo-text span {
-    font-size: 11px;
-    color: #6b7d8f;
-    font-weight: 500;
-}
-
-.sidebar-nav {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.nav-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 11px 14px;
-    color: #8a9bae;
-    font-size: 13.5px;
-    font-weight: 500;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    text-decoration: none;
-    position: relative;
-}
-
-.nav-item i {
-    font-size: 18px;
-    width: 20px;
-    text-align: center;
-    flex-shrink: 0;
-}
-
-.nav-item:hover {
-    background: rgba(255,255,255,0.06);
-    color: #c5cdd5;
-}
-
-.nav-item.active {
-    background: rgba(91,160,208,0.12);
-    color: #5ba0d0;
-}
-
-.nav-item.active i {
-    color: #5ba0d0;
-}
-
-.nav-badge {
-    margin-left: auto;
-    background: rgba(255,255,255,0.08);
-    padding: 2px 8px;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #6b7d8f;
-}
-
-.nav-item.active .nav-badge {
-    background: rgba(91,160,208,0.2);
-    color: #5ba0d0;
-}
-
-.nav-category {
-    padding: 16px 14px 6px;
-}
-
-.category-label {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: #4a5a6b;
-}
-
-.nav-divider {
-    height: 1px;
-    background: rgba(255,255,255,0.06);
-    margin: 4px 8px;
-}
-
-.discord-link i {
-    color: #5865F2;
-}
-
-.discord-link:hover {
-    background: rgba(88,101,242,0.1);
-    color: #7289da;
-}
-
-.discord-link:hover i {
-    color: #7289da;
-}
-
-/* ===== MAIN CONTENT ===== */
-.main-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.content-section {
-    display: none;
-}
-
-.content-section.active {
-    display: block;
-    animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* Home */
-.home-splash {
-    text-align: center;
-    padding: 40px 0 30px;
-}
-
-.welcome-text p {
-    font-size: 14px;
-    color: #7a8b9e;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-}
-
-.welcome-text h1 {
-    font-size: 36px;
-    font-weight: 800;
-    color: #fff;
-    margin-top: 8px;
-    background: linear-gradient(135deg, #5ba0d0, #e94560);
+.muted { color: var(--text-2); font-size: 0.9rem; line-height: 1.6; }
+.small { font-size: 0.8rem; }
+.grad {
+    background: var(--grad);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    color: transparent;
 }
+.c-cyan { color: var(--accent-2); }
+.c-green { color: var(--green); }
+.c-violet { color: var(--violet); }
 
-.home-desc {
-    line-height: 1.7;
-    margin-bottom: 30px;
+/* ambient background */
+.bg-glow {
+    position: fixed;
+    width: 60vw; height: 60vw;
+    max-width: 800px; max-height: 800px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
 }
+.bg-glow-1 { top: -20vw; left: -15vw; background: var(--accent); }
+.bg-glow-2 { bottom: -25vw; right: -15vw; background: var(--accent-2); opacity: 0.15; }
 
-/* Info Blocks */
-.info-block {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 10px;
-    padding: 24px;
-    margin-bottom: 20px;
-}
-
-.info-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.info-title.support { color: #5ba0d0; }
-.info-title.refund { color: #e94560; }
-
-.support-buttons {
-    display: flex;
-    gap: 12px;
-    margin-top: 16px;
-}
-
-/* Buttons */
+/* ===== BUTTONS ===== */
 .btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
     font-weight: 600;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.btn-email {
-    background: rgba(91,160,208,0.15);
-    color: #5ba0d0;
-    border: 1px solid rgba(91,160,208,0.3);
-}
-
-.btn-email:hover {
-    background: rgba(91,160,208,0.25);
-}
-
-.btn-discord {
-    background: rgba(88,101,242,0.15);
-    color: #5865F2;
-    border: 1px solid rgba(88,101,242,0.3);
-}
-
-.btn-discord:hover {
-    background: rgba(88,101,242,0.25);
-}
-
-/* Modules */
-.module {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 10px;
-    margin-bottom: 20px;
-    overflow: hidden;
-}
-
-.module-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 20px;
-    background: rgba(255,255,255,0.03);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    font-size: 14px;
-    font-weight: 600;
-    color: #fff;
-}
-
-.module-header i {
-    font-size: 20px;
-    color: #5ba0d0;
-}
-
-/* Recent Payments */
-.payments-grid {
-    display: flex;
-    gap: 16px;
-    padding: 20px;
-    flex-wrap: wrap;
-}
-
-.payment-avatar {
-    position: relative;
-    text-align: center;
-}
-
-.payment-avatar .tooltip {
-    display: none;
-    position: absolute;
-    bottom: -28px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #1a2332;
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 11px;
+    font-size: 0.9rem;
+    line-height: 1;
     white-space: nowrap;
-    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
 }
+.btn i { font-size: 1.15em; }
+.btn:active { transform: scale(0.97); }
+.btn-sm { padding: 9px 14px; font-size: 0.85rem; }
+.btn-lg { padding: 14px 24px; font-size: 1rem; }
+.btn-block { width: 100%; }
 
-.payment-avatar:hover .tooltip {
-    display: block;
+.btn-primary {
+    color: #fff;
+    background: var(--grad);
+    box-shadow: 0 8px 24px -8px rgba(124, 92, 255, 0.7);
 }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(124, 92, 255, 0.8); }
 
-.payment-avatar img {
-    border-radius: 6px;
-    transition: transform 0.2s;
+.btn-outline {
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
 }
+.btn-outline:hover { background: var(--surface-2); border-color: rgba(255,255,255,0.25); }
 
-.payment-avatar:hover img {
-    transform: scale(1.1);
+.btn-ghost { color: var(--text-2); }
+.btn-ghost:hover { color: var(--text); background: var(--surface-2); }
+
+.btn-discord { color: #fff; background: var(--discord); }
+.btn-discord:hover { background: #4752c4; transform: translateY(-2px); }
+
+.btn-icon { position: relative; padding: 9px 11px; }
+
+.icon-btn {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    color: var(--text-2);
+    font-size: 1.2rem;
+    transition: background 0.2s, color 0.2s;
 }
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
 
-/* Giftcard */
-.giftcard-body {
-    padding: 20px;
+/* ===== TOPBAR ===== */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    background: rgba(7, 11, 20, 0.7);
+    border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 24px;
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 20px;
 }
 
-.giftcard-body input {
-    flex: 1;
-    padding: 10px 14px;
-    border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: rgba(255,255,255,0.05);
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
+.brand-mark {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: var(--grad);
     color: #fff;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
-    outline: none;
-    transition: border-color 0.2s;
+    font-size: 1.4rem;
+    box-shadow: 0 8px 20px -6px rgba(124, 92, 255, 0.8);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-text strong { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
+.brand-text small { color: var(--text-3); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+
+.ip-pill {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px 9px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.85rem;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.ip-pill:hover { background: var(--surface-2); border-color: rgba(34, 211, 238, 0.5); transform: translateY(-1px); }
+.ip-pill i { color: var(--text-3); font-size: 1rem; }
+.ip-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
 }
 
-.giftcard-body input:focus {
-    border-color: #5ba0d0;
-}
+.topbar-actions { display: flex; align-items: center; gap: 6px; }
 
-.btn-check {
-    background: #5ba0d0;
-    color: #fff;
-}
-
-.btn-check:hover {
-    background: #4a8fbf;
-}
-
-/* Section Titles */
-.section-title {
-    font-size: 24px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 8px;
+.profile {
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 5px 12px 5px 5px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    text-align: left;
+    transition: background 0.2s, border-color 0.2s;
 }
-
-.section-title i {
-    color: #5ba0d0;
-}
-
-.section-desc {
-    color: #7a8b9e;
-    margin-bottom: 24px;
-}
-
-/* Products Grid */
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-}
-
-.product-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-    padding: 20px;
-    transition: all 0.2s;
-    position: relative;
-    overflow: hidden;
-}
-
-.product-card:hover {
-    border-color: rgba(91,160,208,0.3);
-    transform: translateY(-2px);
-}
-
-.product-card.featured {
-    border-color: rgba(91,160,208,0.3);
-    background: rgba(91,160,208,0.05);
-}
-
-.featured-badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: linear-gradient(135deg, #5ba0d0, #e94560);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.product-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.product-name {
-    font-size: 18px;
-    font-weight: 700;
-    color: #fff;
-}
-
-.product-price {
-    font-size: 20px;
-    font-weight: 800;
-    color: #5ba0d0;
-}
-
-.product-desc {
-    font-size: 13px;
-    color: #7a8b9e;
-    margin-bottom: 16px;
-    line-height: 1.5;
-}
-
-.product-perks {
-    list-style: none;
-    margin-bottom: 16px;
-}
-
-.product-perks li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 0;
-    font-size: 12.5px;
-    color: #8a9bae;
-}
-
-.product-perks li i {
-    color: #4ade80;
-    font-size: 14px;
-}
-
-.btn-add-cart {
-    width: 100%;
-    background: rgba(91,160,208,0.15);
-    color: #5ba0d0;
-    border: 1px solid rgba(91,160,208,0.3);
-    justify-content: center;
-}
-
-.btn-add-cart:hover {
-    background: rgba(91,160,208,0.25);
-}
-
-/* Cart */
-.cart-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 99;
-    display: none;
-}
-
-.cart-overlay.show {
-    display: block;
-}
-
-.cart-sidebar {
-    position: fixed;
-    top: 0;
-    right: -360px;
-    width: 360px;
-    height: 100vh;
-    background: #131b28;
-    border-left: 1px solid rgba(255,255,255,0.1);
-    z-index: 100;
-    transition: right 0.3s ease;
-    display: flex;
-    flex-direction: column;
-}
-
-.cart-sidebar.show {
-    right: 0;
-}
-
-.cart-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-
-.cart-header h3 {
-    font-size: 16px;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.cart-header h3 i {
-    color: #5ba0d0;
-}
-
-.cart-close {
-    background: none;
-    border: none;
-    color: #7a8b9e;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.cart-items {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-}
-
-.cart-empty {
-    text-align: center;
-    color: #4a5a6b;
-    padding: 40px 0;
-}
-
-.cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-
-.cart-item-info {
-    flex: 1;
-}
-
-.cart-item-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: #fff;
-}
-
-.cart-item-price {
-    font-size: 13px;
-    color: #5ba0d0;
-}
-
-.cart-item-remove {
-    background: none;
-    border: none;
-    color: #e94560;
-    cursor: pointer;
-    font-size: 16px;
-    padding: 4px;
-}
-
-.cart-footer {
-    padding: 20px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-}
-
-.cart-total {
-    display: flex;
-    justify-content: space-between;
-    font-size: 16px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 16px;
-}
-
-.btn-checkout {
-    width: 100%;
-    background: #5ba0d0;
-    color: #fff;
-    justify-content: center;
-}
-
-.btn-checkout:hover {
-    background: #4a8fbf;
-}
-
-/* Cart Float Button */
-.cart-float {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: #5ba0d0;
-    color: #fff;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    z-index: 98;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 20px rgba(91,160,208,0.4);
-    transition: all 0.2s;
-}
-
-.cart-float:hover {
-    transform: scale(1.1);
-    background: #4a8fbf;
-}
+.profile:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.profile-avatar { width: 32px; height: 32px; border-radius: 8px; image-rendering: pixelated; }
+.profile-text { display: flex; flex-direction: column; line-height: 1.15; }
+.profile-title { font-size: 0.85rem; font-weight: 700; }
+.profile-desc { font-size: 0.7rem; color: var(--text-3); }
 
 .cart-count {
     position: absolute;
-    top: -4px;
-    right: -4px;
-    background: #e94560;
-    color: #fff;
-    font-size: 11px;
+    top: 2px; right: 2px;
+    min-width: 18px; height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--accent-2);
+    color: #04121a;
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: grid; place-items: center;
+    transform: scale(0);
+    transition: transform 0.25s var(--ease);
+}
+.cart-count.show { transform: scale(1); }
+.cart-count.bump { animation: bump 0.35s var(--ease); }
+@keyframes bump { 50% { transform: scale(1.35); } }
+
+/* ===== HERO ===== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background:
+        radial-gradient(900px 400px at 20% -10%, rgba(124, 92, 255, 0.35), transparent 60%),
+        radial-gradient(700px 300px at 85% 10%, rgba(34, 211, 238, 0.25), transparent 60%),
+        var(--bg-2);
+}
+.hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+.hero-inner {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 72px 24px 56px;
+    text-align: center;
+}
+.eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    background: rgba(34, 211, 238, 0.08);
+    color: var(--accent-2);
+    font-size: 0.75rem;
     font-weight: 700;
-    width: 20px;
-    height: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.hero h1 {
+    margin: 20px auto 16px;
+    max-width: 760px;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+.hero p {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--text-2);
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+.hero-cta { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.hero-stats {
+    display: inline-flex;
+    margin-top: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+}
+.hero-stats > div {
+    padding: 14px 28px;
+    display: flex; flex-direction: column; gap: 2px;
+    border-right: 1px solid var(--border);
+}
+.hero-stats > div:last-child { border-right: 0; }
+.hero-stats strong { font-size: 1.35rem; font-weight: 800; }
+.hero-stats strong small { font-size: 0.7rem; margin-left: 2px; color: var(--text-2); }
+.hero-stats span { font-size: 0.72rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+
+/* ===== LAYOUT ===== */
+.layout {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.sidebar { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 16px; }
+.sidebar-nav {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.nav-label {
+    padding: 14px 12px 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+}
+.nav-item {
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s, color 0.2s;
+}
+.nav-item i { font-size: 1.25rem; width: 22px; text-align: center; }
+.nav-item:hover { background: var(--surface-2); color: var(--text); }
+.nav-item.active { background: rgba(124, 92, 255, 0.15); color: #fff; }
+.nav-item.active::before {
+    content: '';
+    position: absolute; left: 0; top: 10px; bottom: 10px;
+    width: 3px; border-radius: 3px;
+    background: var(--grad);
+}
+.nav-badge {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-2);
+}
+.nav-item.active .nav-badge { background: rgba(255,255,255,0.15); color: #fff; }
+.nav-ext { margin-left: auto; font-size: 0.9rem !important; opacity: 0.5; }
+
+.sidebar-card {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.sidebar-card-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.85rem; margin-bottom: 12px; }
+.sidebar-card-title i { color: var(--accent-2); font-size: 1.1rem; }
+.sidebar-row { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; }
+.sidebar-row span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); font-weight: 600; }
+.sidebar-row code { font-size: 0.78rem; color: var(--text); padding: 6px 8px; border-radius: 6px; background: rgba(0,0,0,0.3); }
+
+.content { min-width: 0; }
+
+/* ===== SECTIONS ===== */
+.section { display: none; }
+.section, .product { scroll-margin-top: 90px; }
+.section.active { display: block; animation: fadeUp 0.45s var(--ease); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.section-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    margin: 40px 0 20px;
+}
+.section-head:first-child { margin-top: 0; }
+.section-head h2 { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+.section-head h2 i { color: var(--accent-2); }
+.section-head p { margin-top: 4px; color: var(--text-2); font-size: 0.92rem; }
+.link-arrow { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.link-arrow i { transition: transform 0.2s; }
+.link-arrow:hover i { transform: translateX(3px); }
+
+/* feature strip */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.feature {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.feature-icon { font-size: 1.8rem; }
+.feature h3 { margin: 12px 0 6px; font-size: 1rem; font-weight: 700; }
+.feature p { color: var(--text-2); font-size: 0.85rem; line-height: 1.6; }
+
+/* ===== PRODUCTS ===== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+.product {
+    --tier: var(--accent);
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    overflow: hidden;
+    transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+.product::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--tier);
+    opacity: 0.9;
+}
+.product::after {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 160px; height: 160px;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: var(--tier);
+    opacity: 0.08;
+    filter: blur(30px);
+    transition: opacity 0.3s;
+}
+.product:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--tier) 45%, transparent);
+    box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--tier) 20%, transparent);
+}
+.product:hover::after { opacity: 0.2; }
+
+.tier-green  { --tier: var(--green); }
+.tier-blue   { --tier: var(--blue); }
+.tier-violet { --tier: var(--violet); }
+.tier-pink   { --tier: var(--pink); }
+.tier-gold   { --tier: var(--gold); }
+
+.product.featured { border-color: color-mix(in srgb, var(--tier) 35%, transparent); }
+.badge {
+    position: absolute; top: 14px; right: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--tier);
+    color: #0a0f1a;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
 
-/* Login Modal */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 200;
-    display: none;
-    align-items: center;
-    justify-content: center;
+.product-top { display: flex; align-items: center; gap: 12px; }
+.product-icon {
+    flex: none;
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--tier) 15%, transparent);
+    color: var(--tier);
+    font-size: 1.45rem;
 }
+.product-top h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+.product-cat { font-size: 0.72rem; color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.product-desc { margin-top: 14px; color: var(--text-2); font-size: 0.86rem; line-height: 1.6; }
 
-.modal-overlay.show {
-    display: flex;
+.perks { list-style: none; margin: 16px 0 0; display: flex; flex-direction: column; gap: 7px; }
+.perks li { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text); }
+.perks li i { color: var(--tier); font-size: 1rem; }
+
+.product-foot {
+    margin-top: auto;
+    padding-top: 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
+.price { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; }
+.btn-add.added { background: var(--green); color: #052e16; box-shadow: none; }
 
-.modal {
-    background: #1a2332;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 16px;
-    width: 100%;
-    max-width: 400px;
-    padding: 24px;
+/* ===== PANELS ===== */
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+.two-col + .panel { margin-top: 18px; }
+.panel {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
 }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.panel-head i { color: var(--accent-2); font-size: 1.3rem; }
+.panel-head h3 { font-size: 1.05rem; font-weight: 700; }
 
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+.payments { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.payment { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-2); font-weight: 600; }
+.payment img {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    border: 2px solid var(--border-strong);
+    image-rendering: pixelated;
+    transition: transform 0.2s var(--ease), border-color 0.2s;
 }
+.payment:hover img { transform: translateY(-3px) scale(1.05); border-color: var(--accent-2); }
 
-.modal-header h3 {
-    font-size: 18px;
-    color: #fff;
+.giftcard { display: flex; gap: 10px; margin-top: 14px; }
+.giftcard input, .modal input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: rgba(0,0,0,0.3);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
+.giftcard input::placeholder, .modal input::placeholder { color: var(--text-3); }
+.giftcard input:focus, .modal input:focus { outline: 0; border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+.field-msg { min-height: 1.2em; margin-top: 10px; font-size: 0.8rem; color: var(--green); }
+.field-msg.error { color: var(--red); }
 
-.modal-close {
-    background: none;
-    border: none;
-    color: #7a8b9e;
-    font-size: 20px;
+.faq details { border-top: 1px solid var(--border); }
+.faq details:first-child { border-top: 0; }
+.faq summary {
+    list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0;
+    font-weight: 600;
+    font-size: 0.92rem;
     cursor: pointer;
 }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+    content: '\F0140';
+    font-family: 'Material Design Icons';
+    font-size: 1.2rem;
+    color: var(--text-3);
+    transition: transform 0.25s var(--ease);
+}
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq details p { padding: 0 0 16px; color: var(--text-2); font-size: 0.88rem; line-height: 1.65; }
 
-.platform-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
+.policy-list { list-style: none; margin-top: 10px; }
+.policy-list li { display: flex; align-items: center; gap: 4px; padding: 7px 0; font-size: 0.9rem; border-bottom: 1px dashed var(--border); }
+.policy-list li:last-child { border-bottom: 0; }
+.policy-list li i { color: var(--accent-2); font-size: 1.4rem; }
+.support-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+/* ===== FOOTER ===== */
+.footer { position: relative; z-index: 1; border-top: 1px solid var(--border); }
+.footer-inner {
+    max-width: 1280px; margin: 0 auto; padding: 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    color: var(--text-3); font-size: 0.8rem;
+}
+.footer-links { display: flex; gap: 18px; }
+.footer-links a { color: var(--text-2); font-weight: 600; }
+.footer-links a:hover { color: var(--text); }
+
+/* ===== OVERLAYS ===== */
+.overlay, .modal-overlay {
+    position: fixed; inset: 0;
+    z-index: 90;
+    background: rgba(3, 6, 12, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+.overlay.show, .modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+/* cart drawer */
+.drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    z-index: 100;
+    width: min(420px, 100vw);
+    display: flex; flex-direction: column;
+    background: var(--bg-2);
+    border-left: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transform: translateX(100%);
+    transition: transform 0.4s var(--ease);
+}
+.drawer.show { transform: none; }
+.drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+}
+.drawer-head h3 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; }
+.drawer-head h3 i { color: var(--accent-2); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.drawer-foot { padding: 18px 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+.cart-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; color: var(--text-2); }
+.cart-row strong { font-size: 1.4rem; color: var(--text); font-weight: 800; }
+.drawer-foot .muted { text-align: center; }
+
+.cart-empty {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    color: var(--text-3);
+    text-align: center;
+    padding: 40px 0;
+}
+.cart-empty i { font-size: 3rem; opacity: 0.4; }
+.cart-empty strong { color: var(--text-2); }
+.cart-empty p { font-size: 0.85rem; }
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    animation: fadeUp 0.3s var(--ease);
+}
+.cart-item-name { font-weight: 700; font-size: 0.92rem; }
+.cart-item-price { font-weight: 700; font-size: 0.92rem; text-align: right; }
+.cart-item-unit { font-size: 0.75rem; color: var(--text-3); }
+.cart-item-controls { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.qty-btn {
+    width: 28px; height: 28px;
+    display: grid; place-items: center;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 1rem;
+    transition: background 0.15s;
+}
+.qty-btn:hover:not(:disabled) { background: var(--surface-2); }
+.qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty-val { min-width: 28px; text-align: center; font-weight: 700; font-size: 0.9rem; }
+.cart-item-remove {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--text-3);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+}
+.cart-item-remove:hover { color: var(--red); background: rgba(248, 113, 113, 0.1); }
+
+/* floating cart (mobile only) */
+.cart-float {
+    position: fixed; right: 20px; bottom: 20px;
+    z-index: 80;
+    width: 56px; height: 56px;
+    display: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--grad);
+    color: #fff;
+    font-size: 1.5rem;
+    box-shadow: 0 12px 28px -8px rgba(124, 92, 255, 0.8);
 }
 
+/* login modal */
+.modal-overlay { display: grid; place-items: center; padding: 20px; z-index: 110; }
+.modal {
+    width: 100%; max-width: 420px;
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    background: var(--bg-2);
+    box-shadow: var(--shadow);
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.35s var(--ease);
+}
+.modal-overlay.show .modal { transform: none; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 0; }
+.modal-head h3 { font-size: 1.1rem; font-weight: 800; }
+.modal-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+.tabs { display: flex; padding: 4px; border-radius: var(--radius-sm); background: rgba(0,0,0,0.3); }
 .tab {
     flex: 1;
-    padding: 10px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px;
     border-radius: 8px;
-    color: #7a8b9e;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
+    color: var(--text-2);
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
+    font-size: 0.88rem;
+    transition: background 0.2s, color 0.2s;
 }
-
-.tab.active {
-    background: rgba(91,160,208,0.15);
-    border-color: rgba(91,160,208,0.3);
-    color: #5ba0d0;
-}
-
-#usernameInput {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: rgba(255,255,255,0.05);
-    color: #fff;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
-    outline: none;
-    margin-bottom: 8px;
-}
-
-#usernameInput:focus {
-    border-color: #5ba0d0;
-}
-
-.login-hint {
-    font-size: 11px;
-    color: #4a5a6b;
-    margin-bottom: 16px;
-}
-
-.login-error {
-    font-size: 12px;
-    color: #e94560;
-    margin-bottom: 12px;
-    display: none;
-}
-
-.btn-login {
-    width: 100%;
-    background: #5ba0d0;
-    color: #fff;
-    justify-content: center;
+.tab.active { background: var(--surface-2); color: var(--text); box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset; }
+.login-preview {
+    display: flex; align-items: center; gap: 12px;
     padding: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border-strong);
 }
+.login-preview img { width: 48px; height: 48px; border-radius: 10px; image-rendering: pixelated; }
+.login-preview strong { display: block; font-size: 0.95rem; }
+.login-preview small { color: var(--text-3); font-size: 0.75rem; }
+.modal .field-msg { margin-top: -6px; }
 
-.btn-login:hover {
-    background: #4a8fbf;
-}
-
-/* Toast */
+/* toast */
 .toast {
-    position: fixed;
-    bottom: 90px;
-    right: 24px;
-    background: #1a2332;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 8px;
-    padding: 12px 20px;
-    color: #fff;
-    font-size: 13px;
-    z-index: 300;
+    position: fixed; left: 50%; bottom: 28px;
+    z-index: 120;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(11, 18, 32, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    font-weight: 600;
+    font-size: 0.88rem;
+    transform: translate(-50%, 24px);
     opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.3s;
     pointer-events: none;
+    transition: transform 0.3s var(--ease), opacity 0.3s;
 }
-
-.toast.show {
-    opacity: 1;
-    transform: translateY(0);
-}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+.toast i { font-size: 1.25rem; color: var(--green); }
+.toast.warn i { color: var(--gold); }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .body-with-sidebar {
-        flex-direction: column;
-    }
-    
-    .sidebar {
-        width: 100%;
-        min-width: 100%;
-        position: static;
-    }
-    
-    .header-widgets {
-        flex-direction: column;
-        gap: 12px;
-    }
-    
-    .widget {
-        width: 100%;
-    }
-    
-    .products-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .cart-sidebar {
-        width: 100%;
-        right: -100%;
-    }
+@media (max-width: 1024px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .sidebar { position: static; min-width: 0; }
+    .sidebar-card { display: none; }
+    .sidebar-nav { flex-direction: row; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+    .sidebar-nav::-webkit-scrollbar { display: none; }
+    .nav-label, .nav-ext { display: none; }
+    .nav-item { flex: none; padding: 9px 14px; }
+    .nav-item.active::before { display: none; }
+    .features, .two-col { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+    .topbar-inner { padding: 10px 16px; gap: 10px; }
+    .brand-text, .profile-text, .topbar .btn-ghost span { display: none; }
+    .ip-pill { padding: 8px 12px; font-size: 0.78rem; }
+    .ip-pill i { display: none; }
+    .profile { padding: 4px; }
+    .hero-inner { padding: 48px 16px 40px; }
+    .hero-stats { display: flex; width: 100%; }
+    .hero-stats > div { flex: 1; padding: 12px 8px; align-items: center; }
+    .layout { padding: 20px 16px 48px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .cart-float { display: grid; }
+    .cart-float .cart-count { top: -2px; right: -2px; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
 }
 
 </style>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
 </head>
 <body>
 
-<!-- HEADER SPLASH -->
-<div class="header-splash"></div>
+<div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-<!-- HEADER -->
-<header class="main-header">
-    <div class="header-wrapper">
-        <div class="top-bar">
-            <a href="https://discord.gg/SpBXhHTqR" target="_blank" class="back-btn"><i class="mdi mdi-discord"></i> <span>Discord</span></a>
-            <div class="profile-avatar" id="loginBtn">
-                <div class="profile-head">
-                    <div class="profile-avatar-icon">
-                        <i class="mdi mdi-account-circle"></i>
-                    </div>
-                </div>
-                <div class="profile-info">
-                    <p class="profile-title">Guest</p>
-                    <p class="profile-desc">Click to login</p>
-                </div>
-            </div>
-        </div>
-        <div class="header-widgets">
-            <div class="widget server-widget" id="copyIP">
-                <div class="widget-icon"><i class="mdi mdi-play-circle"></i></div>
-                <div class="widget-text">
-                    <p class="widget-title">play.soulcity.fun</p>
-                    <p class="widget-desc">click to copy</p>
-                </div>
-            </div>
-            <div class="header-logo">
-                <a href="/">
-                    <img src="https://via.placeholder.com/150x150/1a1a2e/e94560?text=SC" alt="Logo" class="logo-img">
-                </a>
-            </div>
-            <div class="widget discord-widget">
-                <div class="widget-text">
-                    <a href="https://discord.gg/SpBXhHTqR" target="_blank">
-                        <p class="widget-title">Discord Server</p>
-                        <p class="widget-desc">click to join</p>
-                    </a>
-                </div>
-                <div class="widget-icon"><i class="mdi mdi-discord"></i></div>
-            </div>
+<!-- TOP BAR -->
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="#home" class="brand">
+            <span class="brand-mark"><i class="mdi mdi-fire"></i></span>
+            <span class="brand-text">
+                <strong>Soul City</strong>
+                <small>Official Store</small>
+            </span>
+        </a>
+
+        <button class="ip-pill" id="copyIP" type="button" aria-label="Copy server IP play.soulcity.fun">
+            <span class="ip-dot" aria-hidden="true"></span>
+            <span class="ip-text">play.soulcity.fun</span>
+            <i class="mdi mdi-content-copy" aria-hidden="true"></i>
+        </button>
+
+        <div class="topbar-actions">
+            <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                <i class="mdi mdi-discord"></i><span>Discord</span>
+            </a>
+            <button class="btn btn-ghost btn-sm btn-icon" id="cartTop" type="button" aria-label="Open cart">
+                <i class="mdi mdi-cart-outline"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="profile" id="loginBtn" type="button" aria-haspopup="dialog">
+                <img class="profile-avatar" id="profileAvatar" src="https://crafthead.net/avatar/Steve/40" alt="" width="36" height="36">
+                <span class="profile-text">
+                    <strong class="profile-title">Guest</strong>
+                    <small class="profile-desc">Click to login</small>
+                </span>
+            </button>
         </div>
     </div>
 </header>
 
-<!-- MAIN BODY -->
-<div class="main-wrapper">
-    <div class="body-with-sidebar">
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-inner">
+        <span class="eyebrow"><i class="mdi mdi-lightning-bolt"></i> Instant in-game delivery</span>
+        <h1>Level up your <span class="grad">Soul City</span> adventure</h1>
+        <p>Ranks, crate keys and bundles that support the server and unlock the best survival experience. Delivered to your account within minutes.</p>
+        <div class="hero-cta">
+            <a href="#ranks" class="btn btn-primary btn-lg"><i class="mdi mdi-shield-star"></i> Browse Ranks</a>
+            <a href="#keys" class="btn btn-outline btn-lg"><i class="mdi mdi-key-variant"></i> Crate Keys</a>
+        </div>
+        <div class="hero-stats">
+            <div><strong>12</strong><span>Packages</span></div>
+            <div><strong>1–20<small>min</small></strong><span>Delivery</span></div>
+            <div><strong>24/7</strong><span>Support</span></div>
+        </div>
+    </div>
+</section>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="sidebar-logo">
-                <div class="logo-icon">SC</div>
-                <div class="logo-text">
-                    <h3>Soul City</h3>
-                    <span>Official Store</span>
+<!-- LAYOUT -->
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Store navigation">
+            <a href="#home" class="nav-item active" data-section="home">
+                <i class="mdi mdi-home-variant"></i><span>Home</span>
+            </a>
+            <div class="nav-label">Marketplace</div>
+            <a href="#ranks" class="nav-item" data-section="ranks">
+                <i class="mdi mdi-shield-star"></i><span>Ranks</span><span class="nav-badge">5</span>
+            </a>
+            <a href="#keys" class="nav-item" data-section="keys">
+                <i class="mdi mdi-key-variant"></i><span>Crate Keys</span><span class="nav-badge">4</span>
+            </a>
+            <a href="#items" class="nav-item" data-section="items">
+                <i class="mdi mdi-cube-outline"></i><span>Items</span><span class="nav-badge">3</span>
+            </a>
+            <div class="nav-label">Community</div>
+            <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener" class="nav-item">
+                <i class="mdi mdi-discord"></i><span>Discord</span><i class="mdi mdi-open-in-new nav-ext"></i>
+            </a>
+            <a href="#policy" class="nav-item" data-section="policy">
+                <i class="mdi mdi-file-document-outline"></i><span>Terms &amp; Policy</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-card">
+            <div class="sidebar-card-title"><i class="mdi mdi-gamepad-variant"></i> Join the server</div>
+            <div class="sidebar-row"><span>Java</span><code>play.soulcity.fun</code></div>
+            <div class="sidebar-row"><span>Bedrock</span><code>play.soulcity.fun : 35525</code></div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="content">
+
+        <!-- HOME -->
+        <section id="home" class="section active">
+            <div class="features">
+                <div class="feature">
+                    <i class="mdi mdi-flash feature-icon c-cyan"></i>
+                    <h3>Instant delivery</h3>
+                    <p>Purchases are credited automatically within 1–20 minutes, even while you're online.</p>
+                </div>
+                <div class="feature">
+                    <i class="mdi mdi-shield-check feature-icon c-green"></i>
+                    <h3>Secure checkout</h3>
+                    <p>Payments are handled by our processor. We never see or store your card details.</p>
+                </div>
+                <div class="feature">
+                    <i class="mdi mdi-headset feature-icon c-violet"></i>
+                    <h3>Real support</h3>
+                    <p>Open a ticket on Discord or email us — a staff member answers every request.</p>
                 </div>
             </div>
-            <nav class="sidebar-nav">
-                <a href="javascript:void(0);" class="nav-item active" data-section="home">
-                    <i class="mdi mdi-home"></i>
-                    <span>Home</span>
-                </a>
-                <div class="nav-category">
-                    <span class="category-label">Marketplace</span>
+
+            <div class="section-head">
+                <div>
+                    <h2>Top picks</h2>
+                    <p>The packages players love most.</p>
                 </div>
-                <a href="javascript:void(0);" class="nav-item" data-section="ranks">
-                    <i class="mdi mdi-shield-star"></i>
-                    <span>Ranks</span>
-                    <span class="nav-badge">5</span>
-                </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="keys">
-                    <i class="mdi mdi-key-variant"></i>
-                    <span>Crate Keys</span>
-                    <span class="nav-badge">4</span>
-                </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="items">
-                    <i class="mdi mdi-cube-outline"></i>
-                    <span>Items</span>
-                    <span class="nav-badge">3</span>
-                </a>
-                <div class="nav-divider"></div>
-                <a href="https://discord.gg/SpBXhHTqR" target="_blank" class="nav-item discord-link">
-                    <i class="mdi mdi-discord"></i>
-                    <span>Discord</span>
-                </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="policy">
-                    <i class="mdi mdi-file-document-outline"></i>
-                    <span>Terms & Policy</span>
-                </a>
-            </nav>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-
-            <!-- HOME SECTION -->
-            <section id="home" class="content-section active">
-                <div class="home-splash">
-                    <div class="welcome-text">
-                        <p>Welcome to the official</p>
-                        <h1>SOUL CITY STORE</h1>
+                <a href="#ranks" class="link-arrow">View all <i class="mdi mdi-arrow-right"></i></a>
+            </div>
+            <div class="products-grid picks-grid">
+                <article class="product tier-gold featured">
+                    <span class="badge">Most Popular</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-crown"></i></span>
+                        <div><h3>Celestial</h3><span class="product-cat">Rank</span></div>
                     </div>
+                    <p class="product-desc">Ultimate rank with all perks, custom commands and VIP support.</p>
+                    <div class="product-foot">
+                        <span class="price">$79.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Celestial" data-price="79.99"><i class="mdi mdi-cart-plus"></i> Add</button>
+                    </div>
+                </article>
+                <article class="product tier-pink featured">
+                    <span class="badge">Best Value</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-key-star"></i></span>
+                        <div><h3>Prime Key</h3><span class="product-cat">Crate Key</span></div>
+                    </div>
+                    <p class="product-desc">Guaranteed legendary drops with a chance at mythic items.</p>
+                    <div class="product-foot">
+                        <span class="price">$19.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Prime Key" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add</button>
+                    </div>
+                </article>
+                <article class="product tier-green featured">
+                    <span class="badge">Best Seller</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-map-marker-radius"></i></span>
+                        <div><h3>Claim Blocks</h3><span class="product-cat">Item</span></div>
+                    </div>
+                    <p class="product-desc">Expand your territory with 10,000 extra claim blocks.</p>
+                    <div class="product-foot">
+                        <span class="price">$9.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Claim Blocks" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add</button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="two-col">
+                <div class="panel">
+                    <div class="panel-head"><i class="mdi mdi-account-group"></i><h3>Recent supporters</h3></div>
+                    <div class="payments">
+                        <div class="payment"><img src="https://crafthead.net/avatar/Steve/64" alt="Steve" width="56" height="56"><span>Steve</span></div>
+                        <div class="payment"><img src="https://crafthead.net/avatar/Alex/64" alt="Alex" width="56" height="56"><span>Alex</span></div>
+                        <div class="payment"><img src="https://crafthead.net/avatar/Notch/64" alt="Notch" width="56" height="56"><span>Notch</span></div>
+                        <div class="payment"><img src="https://crafthead.net/avatar/Dream/64" alt="Dream" width="56" height="56"><span>Dream</span></div>
+                        <div class="payment"><img src="https://crafthead.net/avatar/Technoblade/64" alt="Technoblade" width="56" height="56"><span>Technoblade</span></div>
+                    </div>
+                    <p class="muted">Thank you for keeping Soul City online. ❤</p>
                 </div>
-
-                <p class="home-desc">
-                    Welcome to Soul City! We are a community-driven Minecraft server focused on providing the best survival experience. Join us today and start your adventure!
-                    <br><br>
-                    This is the official store page. Select a category from the sidebar to browse available packages. All purchases help keep the server running and support new features.
-                    <br><br>
-                    Server IP: <b>play.soulcity.fun</b><br>Bedrock Port: <b>35525</b>
-                </p>
-
-                <!-- Support -->
-                <div class="info-block">
-                    <h3 class="info-title support"><i class="mdi mdi-help-circle"></i> Support</h3>
-                    <p>Need help before checkout? Join our Discord community or email us. For payment support, submit a ticket on our Discord server.</p>
-                    <div class="support-buttons">
-                        <a href="mailto:support@soulcity.fun" class="btn btn-email"><i class="mdi mdi-email"></i> Email</a>
-                        <a href="https://discord.gg/SpBXhHTqR" class="btn btn-discord"><i class="mdi mdi-discord"></i> Discord</a>
-                    </div>
+                <div class="panel">
+                    <div class="panel-head"><i class="mdi mdi-ticket-percent"></i><h3>Gift card</h3></div>
+                    <p class="muted">Have a code? Redeem it here and the balance applies at checkout.</p>
+                    <form class="giftcard" id="giftcardForm">
+                        <input type="text" id="giftcardInput" placeholder="XXXX-XXXX-XXXX" autocomplete="off" aria-label="Gift card code">
+                        <button type="submit" class="btn btn-primary">Redeem</button>
+                    </form>
+                    <p class="field-msg" id="giftcardMsg" aria-live="polite"></p>
                 </div>
+            </div>
 
-                <!-- Refund Policy -->
-                <div class="info-block">
-                    <h3 class="info-title refund"><i class="mdi mdi-cash-refund"></i> Refund Policy</h3>
-                    <p>All payments are final and non-refundable. Purchases are credited in-game within 1-20 minutes. If not credited, open a support ticket with proof of purchase.</p>
+            <div class="panel">
+                <div class="panel-head"><i class="mdi mdi-help-circle-outline"></i><h3>Frequently asked</h3></div>
+                <div class="faq">
+                    <details open>
+                        <summary>How long does delivery take?</summary>
+                        <p>Purchases are credited in-game within 1–20 minutes. If nothing arrives, open a support ticket on Discord with your proof of purchase.</p>
+                    </details>
+                    <details>
+                        <summary>Can I get a refund?</summary>
+                        <p>All payments are final and non-refundable. Chargebacks result in a permanent ban, so please contact support first if something goes wrong.</p>
+                    </details>
+                    <details>
+                        <summary>Does this work on Bedrock?</summary>
+                        <p>Yes. Log in with your Bedrock gamertag and connect to <b>play.soulcity.fun</b> on port <b>35525</b>.</p>
+                    </details>
+                    <details>
+                        <summary>How do I contact support?</summary>
+                        <p>Join our <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener">Discord</a> and open a ticket, or email <a href="mailto:support@soulcity.fun">support@soulcity.fun</a>.</p>
+                    </details>
                 </div>
+            </div>
+        </section>
 
-                <!-- Recent Payments -->
-                <div class="module recent-payments">
-                    <div class="module-header">
-                        <i class="mdi mdi-account-group"></i>
-                        <p>Recent Payments</p>
-                    </div>
-                    <div class="payments-grid">
-                        <div class="payment-avatar">
-                            <div class="tooltip">Steve</div>
-                            <img src="https://crafthead.net/avatar/Steve" width="64" alt="Steve">
-                        </div>
-                        <div class="payment-avatar">
-                            <div class="tooltip">Alex</div>
-                            <img src="https://crafthead.net/avatar/Alex" width="64" alt="Alex">
-                        </div>
-                        <div class="payment-avatar">
-                            <div class="tooltip">Notch</div>
-                            <img src="https://crafthead.net/avatar/Notch" width="64" alt="Notch">
-                        </div>
-                        <div class="payment-avatar">
-                            <div class="tooltip">Dream</div>
-                            <img src="https://crafthead.net/avatar/Dream" width="64" alt="Dream">
-                        </div>
-                        <div class="payment-avatar">
-                            <div class="tooltip">Technoblade</div>
-                            <img src="https://crafthead.net/avatar/Technoblade" width="64" alt="Technoblade">
-                        </div>
-                    </div>
+        <!-- RANKS -->
+        <section id="ranks" class="section">
+            <div class="section-head">
+                <div>
+                    <h2><i class="mdi mdi-shield-star"></i> Ranks</h2>
+                    <p>Permanent upgrades. Each rank includes everything from the tier below.</p>
                 </div>
+            </div>
+            <div class="products-grid">
+                <article class="product tier-green">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-star-outline"></i></span>
+                        <div><h3>VIP</h3><span class="product-cat">Starter rank</span></div>
+                    </div>
+                    <p class="product-desc">Starter perks including /fly in spawn, a colored name and 3 homes.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> /fly in spawn</li>
+                        <li><i class="mdi mdi-check"></i> Colored name</li>
+                        <li><i class="mdi mdi-check"></i> 3 homes</li>
+                        <li><i class="mdi mdi-check"></i> /kit vip</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$9.99</span>
+                        <button class="btn btn-primary btn-add" data-product="VIP" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-blue">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-star-half-full"></i></span>
+                        <div><h3>MVP</h3><span class="product-cat">Enhanced rank</span></div>
+                    </div>
+                    <p class="product-desc">More homes, particle effects and priority queue on busy nights.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All VIP perks</li>
+                        <li><i class="mdi mdi-check"></i> 5 homes</li>
+                        <li><i class="mdi mdi-check"></i> Particle effects</li>
+                        <li><i class="mdi mdi-check"></i> Priority queue</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$19.99</span>
+                        <button class="btn btn-primary btn-add" data-product="MVP" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-violet">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-sword-cross"></i></span>
+                        <div><h3>Titan</h3><span class="product-cat">Powerful rank</span></div>
+                    </div>
+                    <p class="product-desc">Custom join messages, pets and extra claim blocks.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All MVP perks</li>
+                        <li><i class="mdi mdi-check"></i> 10 homes</li>
+                        <li><i class="mdi mdi-check"></i> Custom join message</li>
+                        <li><i class="mdi mdi-check"></i> Pet system</li>
+                        <li><i class="mdi mdi-check"></i> +5,000 claim blocks</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$29.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Titan" data-price="29.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-pink">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-rocket-launch"></i></span>
+                        <div><h3>Cosmic</h3><span class="product-cat">Elite rank</span></div>
+                    </div>
+                    <p class="product-desc">/nick, disguises and access to exclusive areas.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All Titan perks</li>
+                        <li><i class="mdi mdi-check"></i> Unlimited homes</li>
+                        <li><i class="mdi mdi-check"></i> /nick command</li>
+                        <li><i class="mdi mdi-check"></i> Disguise system</li>
+                        <li><i class="mdi mdi-check"></i> Exclusive areas</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$49.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Cosmic" data-price="49.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-gold featured">
+                    <span class="badge">Most Popular</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-crown"></i></span>
+                        <div><h3>Celestial</h3><span class="product-cat">Ultimate rank</span></div>
+                    </div>
+                    <p class="product-desc">Everything unlocked, custom commands and VIP support.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All Cosmic perks</li>
+                        <li><i class="mdi mdi-check"></i> Custom commands</li>
+                        <li><i class="mdi mdi-check"></i> VIP support</li>
+                        <li><i class="mdi mdi-check"></i> Exclusive cosmetics</li>
+                        <li><i class="mdi mdi-check"></i> Everything unlocked</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$79.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Celestial" data-price="79.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-                <!-- Giftcard -->
-                <div class="module">
-                    <div class="module-header">
-                        <i class="mdi mdi-ticket-percent"></i>
-                        <p>Giftcard</p>
-                    </div>
-                    <div class="giftcard-body">
-                        <input type="text" placeholder="Enter giftcard code">
-                        <button class="btn btn-check">Check</button>
-                    </div>
+        <!-- KEYS -->
+        <section id="keys" class="section">
+            <div class="section-head">
+                <div>
+                    <h2><i class="mdi mdi-key-variant"></i> Crate Keys</h2>
+                    <p>Open crates at spawn for a chance at rare gear, spawners and cosmetics.</p>
                 </div>
-            </section>
+            </div>
+            <div class="products-grid">
+                <article class="product tier-green">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-key-outline"></i></span>
+                        <div><h3>Spawner Key</h3><span class="product-cat">Common – Rare</span></div>
+                    </div>
+                    <p class="product-desc">Common to rare rewards including spawners and tools.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Common–Rare drops</li>
+                        <li><i class="mdi mdi-check"></i> Spawner chances</li>
+                        <li><i class="mdi mdi-check"></i> Tool rewards</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$4.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Spawner Key" data-price="4.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-blue">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-key"></i></span>
+                        <div><h3>Supreme Key</h3><span class="product-cat">Rare – Epic</span></div>
+                    </div>
+                    <p class="product-desc">Better odds with rare to epic drops including enchanted gear.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Rare–Epic drops</li>
+                        <li><i class="mdi mdi-check"></i> Enchanted gear</li>
+                        <li><i class="mdi mdi-check"></i> Special items</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$9.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Supreme Key" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-violet">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-diamond-stone"></i></span>
+                        <div><h3>Amethyst Key</h3><span class="product-cat">Epic – Legendary</span></div>
+                    </div>
+                    <p class="product-desc">Premium key with epic to legendary drops and exclusive cosmetics.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Epic–Legendary drops</li>
+                        <li><i class="mdi mdi-check"></i> Exclusive cosmetics</li>
+                        <li><i class="mdi mdi-check"></i> Rare artifacts</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$14.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Amethyst Key" data-price="14.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-pink featured">
+                    <span class="badge">Best Value</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-key-star"></i></span>
+                        <div><h3>Prime Key</h3><span class="product-cat">Legendary – Mythic</span></div>
+                    </div>
+                    <p class="product-desc">Ultimate key with guaranteed legendary drops and unique items.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Legendary guaranteed</li>
+                        <li><i class="mdi mdi-check"></i> Unique items only</li>
+                        <li><i class="mdi mdi-check"></i> Mythic chance</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$19.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Prime Key" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-            <!-- RANKS SECTION -->
-            <section id="ranks" class="content-section">
-                <h2 class="section-title"><i class="mdi mdi-shield-star"></i> Ranks</h2>
-                <p class="section-desc">Unlock exclusive perks and abilities with our ranks!</p>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">VIP</h3>
-                            <span class="product-price">$9.99</span>
-                        </div>
-                        <p class="product-desc">Basic rank with starter perks including /fly in spawn, colored name, and 3 homes.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> /fly in spawn</li>
-                            <li><i class="mdi mdi-check"></i> Colored name</li>
-                            <li><i class="mdi mdi-check"></i> 3 homes</li>
-                            <li><i class="mdi mdi-check"></i> /kit vip</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="VIP" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">MVP</h3>
-                            <span class="product-price">$19.99</span>
-                        </div>
-                        <p class="product-desc">Enhanced rank with more homes, particle effects, and priority queue.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All VIP perks</li>
-                            <li><i class="mdi mdi-check"></i> 5 homes</li>
-                            <li><i class="mdi mdi-check"></i> Particle effects</li>
-                            <li><i class="mdi mdi-check"></i> Priority queue</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="MVP" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Titan</h3>
-                            <span class="product-price">$29.99</span>
-                        </div>
-                        <p class="product-desc">Powerful rank with custom join messages, pets, and extra claim blocks.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All MVP perks</li>
-                            <li><i class="mdi mdi-check"></i> 10 homes</li>
-                            <li><i class="mdi mdi-check"></i> Custom join msg</li>
-                            <li><i class="mdi mdi-check"></i> Pet system</li>
-                            <li><i class="mdi mdi-check"></i> +5000 claim blocks</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Titan" data-price="29.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Cosmic</h3>
-                            <span class="product-price">$49.99</span>
-                        </div>
-                        <p class="product-desc">Elite rank with /nick, disguise, and access to exclusive areas.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All Titan perks</li>
-                            <li><i class="mdi mdi-check"></i> Unlimited homes</li>
-                            <li><i class="mdi mdi-check"></i> /nick command</li>
-                            <li><i class="mdi mdi-check"></i> Disguise system</li>
-                            <li><i class="mdi mdi-check"></i> Exclusive areas</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Cosmic" data-price="49.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card featured">
-                        <div class="featured-badge">Most Popular</div>
-                        <div class="product-header">
-                            <h3 class="product-name">Celestial</h3>
-                            <span class="product-price">$79.99</span>
-                        </div>
-                        <p class="product-desc">Ultimate rank with all perks, custom commands, and VIP support.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All Cosmic perks</li>
-                            <li><i class="mdi mdi-check"></i> Custom commands</li>
-                            <li><i class="mdi mdi-check"></i> VIP support</li>
-                            <li><i class="mdi mdi-check"></i> Exclusive cosmetics</li>
-                            <li><i class="mdi mdi-check"></i> Everything unlocked</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Celestial" data-price="79.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
+        <!-- ITEMS -->
+        <section id="items" class="section">
+            <div class="section-head">
+                <div>
+                    <h2><i class="mdi mdi-cube-outline"></i> Items</h2>
+                    <p>Essential bundles to boost your survival run.</p>
                 </div>
-            </section>
+            </div>
+            <div class="products-grid">
+                <article class="product tier-blue">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-pickaxe"></i></span>
+                        <div><h3>Starter Kit</h3><span class="product-cat">Bundle</span></div>
+                    </div>
+                    <p class="product-desc">Everything you need to get started with diamond tools and armor.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Diamond tools set</li>
+                        <li><i class="mdi mdi-check"></i> Diamond armor</li>
+                        <li><i class="mdi mdi-check"></i> 64 cooked steak</li>
+                        <li><i class="mdi mdi-check"></i> 32 torches</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$4.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Starter Kit" data-price="4.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-violet">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-sprout"></i></span>
+                        <div><h3>Farm Bundle</h3><span class="product-cat">Bundle</span></div>
+                    </div>
+                    <p class="product-desc">Premium farming supplies with rare seeds and enchanted tools.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All crop seeds</li>
+                        <li><i class="mdi mdi-check"></i> Enchanted hoe</li>
+                        <li><i class="mdi mdi-check"></i> Bone meal ×64</li>
+                        <li><i class="mdi mdi-check"></i> Auto-farm design</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$7.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Farm Bundle" data-price="7.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-green featured">
+                    <span class="badge">Best Seller</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-map-marker-radius"></i></span>
+                        <div><h3>Claim Blocks</h3><span class="product-cat">Stackable</span></div>
+                    </div>
+                    <p class="product-desc">Expand your territory with 10,000 extra claim blocks.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> +10,000 claim blocks</li>
+                        <li><i class="mdi mdi-check"></i> Instant delivery</li>
+                        <li><i class="mdi mdi-check"></i> Stackable purchase</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$9.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Claim Blocks" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-            <!-- KEYS SECTION -->
-            <section id="keys" class="content-section">
-                <h2 class="section-title"><i class="mdi mdi-key-variant"></i> Crate Keys</h2>
-                <p class="section-desc">Open crates for a chance to win rare items and rewards!</p>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Spawner Key</h3>
-                            <span class="product-price">$4.99</span>
-                        </div>
-                        <p class="product-desc">Basic crate key with common to rare rewards including spawners and tools.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Common-Rare drops</li>
-                            <li><i class="mdi mdi-check"></i> Spawner chances</li>
-                            <li><i class="mdi mdi-check"></i> Tool rewards</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Spawner Key" data-price="4.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Supreme Key</h3>
-                            <span class="product-price">$9.99</span>
-                        </div>
-                        <p class="product-desc">Better odds with rare to epic drops including enchanted gear.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Rare-Epic drops</li>
-                            <li><i class="mdi mdi-check"></i> Enchanted gear</li>
-                            <li><i class="mdi mdi-check"></i> Special items</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Supreme Key" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Amethyst Key</h3>
-                            <span class="product-price">$14.99</span>
-                        </div>
-                        <p class="product-desc">Premium key with epic to legendary drops and exclusive cosmetics.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Epic-Legendary drops</li>
-                            <li><i class="mdi mdi-check"></i> Exclusive cosmetics</li>
-                            <li><i class="mdi mdi-check"></i> Rare artifacts</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Amethyst Key" data-price="14.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card featured">
-                        <div class="featured-badge">Best Value</div>
-                        <div class="product-header">
-                            <h3 class="product-name">Prime Key</h3>
-                            <span class="product-price">$19.99</span>
-                        </div>
-                        <p class="product-desc">Ultimate key with guaranteed legendary drops and unique items.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Legendary guaranteed</li>
-                            <li><i class="mdi mdi-check"></i> Unique items only</li>
-                            <li><i class="mdi mdi-check"></i> Mythic chance</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Prime Key" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
+        <!-- POLICY -->
+        <section id="policy" class="section">
+            <div class="section-head">
+                <div>
+                    <h2><i class="mdi mdi-file-document-outline"></i> Terms &amp; Policy</h2>
+                    <p>Please read before purchasing.</p>
                 </div>
-            </section>
-
-            <!-- ITEMS SECTION -->
-            <section id="items" class="content-section">
-                <h2 class="section-title"><i class="mdi mdi-cube-outline"></i> Items</h2>
-                <p class="section-desc">Get essential items to boost your gameplay!</p>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Starter Kit</h3>
-                            <span class="product-price">$4.99</span>
-                        </div>
-                        <p class="product-desc">Everything you need to get started with diamond tools and armor.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Diamond tools set</li>
-                            <li><i class="mdi mdi-check"></i> Diamond armor</li>
-                            <li><i class="mdi mdi-check"></i> 64 cooked steak</li>
-                            <li><i class="mdi mdi-check"></i> 32 torches</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Starter Kit" data-price="4.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Farm Bundle</h3>
-                            <span class="product-price">$7.99</span>
-                        </div>
-                        <p class="product-desc">Premium farming supplies with rare seeds and enchanted tools.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All crop seeds</li>
-                            <li><i class="mdi mdi-check"></i> Enchanted hoe</li>
-                            <li><i class="mdi mdi-check"></i> Bone meal x64</li>
-                            <li><i class="mdi mdi-check"></i> Auto-farm design</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Farm Bundle" data-price="7.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card featured">
-                        <div class="featured-badge">Best Seller</div>
-                        <div class="product-header">
-                            <h3 class="product-name">Claim Blocks</h3>
-                            <span class="product-price">$9.99</span>
-                        </div>
-                        <p class="product-desc">Expand your territory with 10,000 extra claim blocks.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> +10,000 claim blocks</li>
-                            <li><i class="mdi mdi-check"></i> Instant delivery</li>
-                            <li><i class="mdi mdi-check"></i> Stackable purchase</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Claim Blocks" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- POLICY SECTION -->
-            <section id="policy" class="content-section">
-                <h2 class="section-title"><i class="mdi mdi-file-document-outline"></i> Terms & Policy</h2>
-                <div class="info-block">
-                    <h3 class="info-title support"><i class="mdi mdi-information"></i> Terms of Service</h3>
-                    <p>By purchasing from our store, you agree to the following terms:</p>
-                    <ul style="margin-top: 10px; padding-left: 20px; line-height: 2;">
-                        <li>All purchases are final and non-refundable</li>
-                        <li>Items are delivered within 1-20 minutes</li>
-                        <li>Chargebacks will result in a permanent ban</li>
-                        <li>We reserve the right to modify prices at any time</li>
-                        <li>Virtual items have no real-world monetary value</li>
+            </div>
+            <div class="two-col">
+                <div class="panel">
+                    <div class="panel-head"><i class="mdi mdi-information-outline"></i><h3>Terms of Service</h3></div>
+                    <p class="muted">By purchasing from our store, you agree to the following:</p>
+                    <ul class="policy-list">
+                        <li><i class="mdi mdi-circle-small"></i> All purchases are final and non-refundable</li>
+                        <li><i class="mdi mdi-circle-small"></i> Items are delivered within 1–20 minutes</li>
+                        <li><i class="mdi mdi-circle-small"></i> Chargebacks will result in a permanent ban</li>
+                        <li><i class="mdi mdi-circle-small"></i> We reserve the right to modify prices at any time</li>
+                        <li><i class="mdi mdi-circle-small"></i> Virtual items have no real-world monetary value</li>
                     </ul>
                 </div>
-                <div class="info-block">
-                    <h3 class="info-title refund"><i class="mdi mdi-shield-check"></i> Privacy Policy</h3>
-                    <p>We collect minimal data necessary to process your order. Your payment information is handled securely by our payment processor and is never stored on our servers.</p>
+                <div class="panel">
+                    <div class="panel-head"><i class="mdi mdi-shield-lock-outline"></i><h3>Privacy Policy</h3></div>
+                    <p class="muted">We collect only the data needed to process your order. Payment information is handled securely by our payment processor and is never stored on our servers.</p>
+                    <div class="support-row">
+                        <a href="mailto:support@soulcity.fun" class="btn btn-outline"><i class="mdi mdi-email-outline"></i> Email support</a>
+                        <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener" class="btn btn-discord"><i class="mdi mdi-discord"></i> Open a ticket</a>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-        </main>
-    </div>
+    </main>
 </div>
 
-<!-- CART SIDEBAR -->
-<div class="cart-overlay" id="cartOverlay"></div>
-<div class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-        <h3><i class="mdi mdi-cart"></i> Shopping Cart</h3>
-        <button class="cart-close" id="cartClose"><i class="mdi mdi-close"></i></button>
-    </div>
-    <div class="cart-items" id="cartItems">
-        <p class="cart-empty">Your cart is empty</p>
-    </div>
-    <div class="cart-footer">
-        <div class="cart-total">
-            <span>Total:</span>
-            <span id="cartTotal">$0.00</span>
+<footer class="footer">
+    <div class="footer-inner">
+        <span>© <span id="year"></span> Soul City. Not affiliated with Mojang or Microsoft.</span>
+        <div class="footer-links">
+            <a href="#policy">Terms</a>
+            <a href="#policy">Privacy</a>
+            <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener">Discord</a>
         </div>
-        <button class="btn btn-checkout" id="checkoutBtn"><i class="mdi mdi-credit-card"></i> Checkout</button>
     </div>
-</div>
+</footer>
 
-<!-- CART FLOATING BUTTON -->
-<button class="cart-float" id="cartFloat">
-    <i class="mdi mdi-cart"></i>
-    <span class="cart-count" id="cartCount">0</span>
+<!-- CART DRAWER -->
+<div class="overlay" id="cartOverlay"></div>
+<aside class="drawer" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-head">
+        <h3 id="cartTitle"><i class="mdi mdi-cart-outline"></i> Your cart</h3>
+        <button class="icon-btn" id="cartClose" type="button" aria-label="Close cart"><i class="mdi mdi-close"></i></button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+        <div class="cart-row"><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div>
+        <button class="btn btn-primary btn-lg btn-block" id="checkoutBtn" type="button"><i class="mdi mdi-lock-outline"></i> Secure checkout</button>
+        <p class="muted small"><i class="mdi mdi-flash"></i> Delivered in-game within minutes</p>
+    </div>
+</aside>
+
+<!-- FLOATING CART -->
+<button class="cart-float" id="cartFloat" type="button" aria-label="Open cart">
+    <i class="mdi mdi-cart-outline"></i>
+    <span class="cart-count" id="cartCountFloat">0</span>
 </button>
 
 <!-- LOGIN MODAL -->
-<div class="modal-overlay" id="loginModal">
+<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-hidden="true">
     <div class="modal">
-        <div class="modal-header">
-            <h3>Login to Continue</h3>
-            <button class="modal-close" id="modalClose"><i class="mdi mdi-close"></i></button>
+        <div class="modal-head">
+            <h3 id="loginTitle">Who are we delivering to?</h3>
+            <button class="icon-btn" id="modalClose" type="button" aria-label="Close"><i class="mdi mdi-close"></i></button>
         </div>
-        <div class="modal-body">
-            <div class="platform-tabs">
-                <button class="tab active" id="tabJava">Java</button>
-                <button class="tab" id="tabBedrock">Bedrock</button>
+        <form class="modal-body" id="loginForm" novalidate>
+            <div class="tabs" role="tablist">
+                <button type="button" class="tab active" id="tabJava" role="tab" aria-selected="true"><i class="mdi mdi-desktop-classic"></i> Java</button>
+                <button type="button" class="tab" id="tabBedrock" role="tab" aria-selected="false"><i class="mdi mdi-cellphone"></i> Bedrock</button>
             </div>
-            <input type="text" id="usernameInput" placeholder="Enter your username" maxlength="16">
-            <p class="login-hint">Usernames are case sensitive, no spaces allowed.</p>
-            <p class="login-error" id="loginError"></p>
-            <button class="btn btn-login" id="submitLogin">Login</button>
-        </div>
+            <div class="login-preview">
+                <img id="loginPreview" src="https://crafthead.net/avatar/Steve/64" alt="" width="56" height="56">
+                <div>
+                    <strong id="loginPreviewName">Your username</strong>
+                    <small>Usernames are case sensitive, no spaces.</small>
+                </div>
+            </div>
+            <input type="text" id="usernameInput" placeholder="Enter your Java username" maxlength="16" autocomplete="off" aria-label="Minecraft username">
+            <p class="field-msg error" id="loginError" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitLogin">Continue</button>
+        </form>
     </div>
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast">
-    <span id="toastMsg">Copied to clipboard!</span>
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="mdi mdi-check-circle" id="toastIcon"></i>
+    <span id="toastMsg"></span>
 </div>
 
 <script>
-// ===== SIDEBAR NAVIGATION =====
-const navItems = document.querySelectorAll('.nav-item[data-section]');
-const sections = document.querySelectorAll('.content-section');
+// ===== HELPERS =====
+const $ = (id) => document.getElementById(id);
+const money = (n) => `$${n.toFixed(2)}`;
 
-function showSection(sectionId) {
-    navItems.forEach(item => {
-        item.classList.toggle('active', item.dataset.section === sectionId);
-    });
-    sections.forEach(section => {
-        section.classList.toggle('active', section.id === sectionId);
-    });
+function showToast(msg, type = 'ok') {
+    const toast = $('toast');
+    const icon = $('toastIcon');
+    $('toastMsg').textContent = msg;
+    toast.classList.toggle('warn', type === 'warn');
+    icon.className = type === 'warn' ? 'mdi mdi-alert-circle' : 'mdi mdi-check-circle';
+    toast.classList.add('show');
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
-navItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-        e.preventDefault();
-        const sectionId = item.dataset.section;
-        if (sectionId) showSection(sectionId);
-    });
-});
+function lockBody(locked) {
+    document.body.classList.toggle('locked', locked);
+}
+
+// ===== SECTION ROUTING (hash based, deep-linkable) =====
+const navItems = document.querySelectorAll('.nav-item[data-section]');
+const sections = document.querySelectorAll('.section');
+const SECTION_IDS = [...sections].map((s) => s.id);
+
+function showSection(id, { scroll = true } = {}) {
+    if (!SECTION_IDS.includes(id)) id = 'home';
+    navItems.forEach((n) => n.classList.toggle('active', n.dataset.section === id));
+    sections.forEach((s) => s.classList.toggle('active', s.id === id));
+    if (scroll && id !== 'home') {
+        const top = document.querySelector('.layout').getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
+    }
+}
+
+function routeFromHash(opts) {
+    showSection(location.hash.replace('#', '') || 'home', opts);
+}
+
+window.addEventListener('hashchange', () => routeFromHash());
+routeFromHash({ scroll: false });
 
 // ===== COPY IP =====
-const copyIP = document.getElementById('copyIP');
-if (copyIP) {
-    copyIP.addEventListener('click', () => {
-        navigator.clipboard.writeText('play.soulcity.fun').then(() => {
-            showToast('IP copied to clipboard!');
-        });
-    });
-}
-
-// ===== TOAST =====
-function showToast(msg) {
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toastMsg');
-    toastMsg.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2000);
-}
+$('copyIP').addEventListener('click', async () => {
+    const ip = 'play.soulcity.fun';
+    try {
+        if (!navigator.clipboard) throw new Error('unavailable');
+        await navigator.clipboard.writeText(ip);
+        showToast('Server IP copied to clipboard');
+    } catch {
+        showToast(`Copy failed — the IP is ${ip}`, 'warn');
+    }
+});
 
 // ===== CART =====
+const CART_KEY = 'soulcity-cart';
 let cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { cart = []; }
+
+function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* storage unavailable */ }
+}
+
+function cartQty() {
+    return cart.reduce((n, i) => n + i.qty, 0);
+}
 
 function addToCart(name, price) {
-    cart.push({ name, price: parseFloat(price) });
-    updateCart();
-    showToast(`${name} added to cart!`);
+    const existing = cart.find((i) => i.name === name);
+    if (existing) existing.qty += 1;
+    else cart.push({ name, price: parseFloat(price), qty: 1 });
+    renderCart(true);
+    showToast(`${name} added to cart`);
+}
+
+function changeQty(index, delta) {
+    const item = cart[index];
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart.splice(index, 1);
+    renderCart();
 }
 
 function removeFromCart(index) {
     cart.splice(index, 1);
-    updateCart();
+    renderCart();
 }
 
-function updateCart() {
-    const cartItems = document.getElementById('cartItems');
-    const cartCount = document.getElementById('cartCount');
-    const cartTotal = document.getElementById('cartTotal');
-    
-    cartCount.textContent = cart.length;
-    
+function renderCart(bump = false) {
+    saveCart();
+    const count = cartQty();
+    [$('cartCount'), $('cartCountFloat')].forEach((el) => {
+        el.textContent = count;
+        el.classList.toggle('show', count > 0);
+        if (bump) {
+            el.classList.remove('bump');
+            void el.offsetWidth;
+            el.classList.add('bump');
+        }
+    });
+
+    const list = $('cartItems');
     if (cart.length === 0) {
-        cartItems.innerHTML = '<p class="cart-empty">Your cart is empty</p>';
+        list.innerHTML = `
+            <div class="cart-empty">
+                <i class="mdi mdi-cart-off"></i>
+                <strong>Your cart is empty</strong>
+                <p>Browse ranks, keys and items to get started.</p>
+            </div>`;
     } else {
-        cartItems.innerHTML = cart.map((item, i) => `
+        list.innerHTML = cart.map((item, i) => `
             <div class="cart-item">
-                <div class="cart-item-info">
+                <div>
                     <p class="cart-item-name">${item.name}</p>
-                    <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+                    <p class="cart-item-unit">${money(item.price)} each</p>
                 </div>
-                <button class="cart-item-remove" onclick="removeFromCart(${i})"><i class="mdi mdi-delete"></i></button>
-            </div>
-        `).join('');
+                <p class="cart-item-price">${money(item.price * item.qty)}</p>
+                <div class="cart-item-controls">
+                    <button class="qty-btn" data-action="dec" data-index="${i}" aria-label="Decrease quantity" ${item.qty === 1 ? 'disabled' : ''}><i class="mdi mdi-minus"></i></button>
+                    <span class="qty-val">${item.qty}</span>
+                    <button class="qty-btn" data-action="inc" data-index="${i}" aria-label="Increase quantity"><i class="mdi mdi-plus"></i></button>
+                    <button class="cart-item-remove" data-action="remove" data-index="${i}"><i class="mdi mdi-trash-can-outline"></i> Remove</button>
+                </div>
+            </div>`).join('');
     }
-    
-    const total = cart.reduce((sum, item) => sum + item.price, 0);
-    cartTotal.textContent = `$${total.toFixed(2)}`;
+
+    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    $('cartTotal').textContent = money(total);
 }
 
-// Add to cart buttons
-document.querySelectorAll('.btn-add-cart').forEach(btn => {
+$('cartItems').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const i = Number(btn.dataset.index);
+    if (btn.dataset.action === 'inc') changeQty(i, 1);
+    else if (btn.dataset.action === 'dec') changeQty(i, -1);
+    else removeFromCart(i);
+});
+
+document.querySelectorAll('.btn-add').forEach((btn) => {
     btn.addEventListener('click', () => {
         addToCart(btn.dataset.product, btn.dataset.price);
+        const original = btn.innerHTML;
+        btn.classList.add('added');
+        btn.innerHTML = '<i class="mdi mdi-check"></i> Added';
+        setTimeout(() => { btn.classList.remove('added'); btn.innerHTML = original; }, 1200);
     });
 });
 
-// Cart sidebar toggle
-const cartFloat = document.getElementById('cartFloat');
-const cartSidebar = document.getElementById('cartSidebar');
-const cartOverlay = document.getElementById('cartOverlay');
-const cartClose = document.getElementById('cartClose');
+// Cart drawer
+const cartSidebar = $('cartSidebar');
+const cartOverlay = $('cartOverlay');
 
 function openCart() {
     cartSidebar.classList.add('show');
     cartOverlay.classList.add('show');
+    cartSidebar.setAttribute('aria-hidden', 'false');
+    lockBody(true);
 }
-
 function closeCart() {
     cartSidebar.classList.remove('show');
     cartOverlay.classList.remove('show');
+    cartSidebar.setAttribute('aria-hidden', 'true');
+    lockBody(false);
 }
 
-cartFloat.addEventListener('click', openCart);
-cartClose.addEventListener('click', closeCart);
+$('cartFloat').addEventListener('click', openCart);
+$('cartTop').addEventListener('click', openCart);
+$('cartClose').addEventListener('click', closeCart);
 cartOverlay.addEventListener('click', closeCart);
 
-// ===== LOGIN MODAL =====
-const loginBtn = document.getElementById('loginBtn');
-const loginModal = document.getElementById('loginModal');
-const modalClose = document.getElementById('modalClose');
-const submitLogin = document.getElementById('submitLogin');
-const usernameInput = document.getElementById('usernameInput');
-const loginError = document.getElementById('loginError');
-const tabJava = document.getElementById('tabJava');
-const tabBedrock = document.getElementById('tabBedrock');
+renderCart();
 
+// ===== LOGIN =====
+const loginModal = $('loginModal');
+const loginForm = $('loginForm');
+const usernameInput = $('usernameInput');
+const loginError = $('loginError');
+const loginPreview = $('loginPreview');
+const loginPreviewName = $('loginPreviewName');
+const tabJava = $('tabJava');
+const tabBedrock = $('tabBedrock');
+
+const USER_KEY = 'soulcity-user';
 let platform = 'Java';
+let user = null;
+try { user = JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { user = null; }
 
-loginBtn.addEventListener('click', () => loginModal.classList.add('show'));
-modalClose.addEventListener('click', () => loginModal.classList.remove('show'));
-loginModal.addEventListener('click', (e) => {
-    if (e.target === loginModal) loginModal.classList.remove('show');
-});
+function avatarUrl(name, size) {
+    return `https://crafthead.net/avatar/${encodeURIComponent(name || 'Steve')}/${size}`;
+}
 
-tabJava.addEventListener('click', () => {
-    platform = 'Java';
-    tabJava.classList.add('active');
-    tabBedrock.classList.remove('active');
-    usernameInput.placeholder = 'Enter your Java username';
-});
-
-tabBedrock.addEventListener('click', () => {
-    platform = 'Bedrock';
-    tabBedrock.classList.add('active');
-    tabJava.classList.remove('active');
-    usernameInput.placeholder = 'Enter your Bedrock gamertag';
-});
-
-submitLogin.addEventListener('click', () => {
-    const username = usernameInput.value.trim();
-    if (!username) {
-        loginError.textContent = 'Please enter a username';
-        loginError.style.display = 'block';
-        return;
+function applyUser() {
+    const title = document.querySelector('.profile-title');
+    const desc = document.querySelector('.profile-desc');
+    if (user) {
+        title.textContent = user.name;
+        desc.textContent = `${user.platform} · click to switch`;
+        $('profileAvatar').src = avatarUrl(user.name, 40);
+    } else {
+        title.textContent = 'Guest';
+        desc.textContent = 'Click to login';
+        $('profileAvatar').src = avatarUrl('Steve', 40);
     }
-    if (username.length < 3 || username.length > 16) {
-        loginError.textContent = 'Username must be 3-16 characters';
-        loginError.style.display = 'block';
-        return;
-    }
-    if (/\s/.test(username)) {
-        loginError.textContent = 'No spaces allowed';
-        loginError.style.display = 'block';
-        return;
-    }
-    
-    // Update profile
-    document.querySelector('.profile-title').textContent = username;
-    document.querySelector('.profile-desc').textContent = platform;
-    
+}
+
+function openLogin() {
+    loginModal.classList.add('show');
+    loginModal.setAttribute('aria-hidden', 'false');
+    lockBody(true);
+    setTimeout(() => usernameInput.focus(), 50);
+}
+function closeLogin() {
     loginModal.classList.remove('show');
-    loginError.style.display = 'none';
-    usernameInput.value = '';
-    
-    showToast(`Logged in as ${username} (${platform})`);
+    loginModal.setAttribute('aria-hidden', 'true');
+    lockBody(false);
+    loginError.textContent = '';
+}
+
+$('loginBtn').addEventListener('click', openLogin);
+$('modalClose').addEventListener('click', closeLogin);
+loginModal.addEventListener('click', (e) => { if (e.target === loginModal) closeLogin(); });
+
+function setPlatform(p) {
+    platform = p;
+    tabJava.classList.toggle('active', p === 'Java');
+    tabBedrock.classList.toggle('active', p === 'Bedrock');
+    tabJava.setAttribute('aria-selected', p === 'Java');
+    tabBedrock.setAttribute('aria-selected', p === 'Bedrock');
+    usernameInput.placeholder = p === 'Java' ? 'Enter your Java username' : 'Enter your Bedrock gamertag';
+}
+tabJava.addEventListener('click', () => setPlatform('Java'));
+tabBedrock.addEventListener('click', () => setPlatform('Bedrock'));
+
+let previewTimer;
+usernameInput.addEventListener('input', () => {
+    loginError.textContent = '';
+    const v = usernameInput.value.trim();
+    loginPreviewName.textContent = v || 'Your username';
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => { loginPreview.src = avatarUrl(v, 64); }, 400);
 });
+
+loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = usernameInput.value.trim();
+    let err = '';
+    if (!name) err = 'Please enter a username';
+    else if (name.length < 3 || name.length > 16) err = 'Username must be 3–16 characters';
+    else if (/\s/.test(name)) err = 'No spaces allowed';
+    if (err) { loginError.textContent = err; usernameInput.focus(); return; }
+
+    user = { name, platform };
+    try { localStorage.setItem(USER_KEY, JSON.stringify(user)); } catch { /* ignore */ }
+    applyUser();
+    closeLogin();
+    usernameInput.value = '';
+    loginPreviewName.textContent = 'Your username';
+    showToast(`Logged in as ${name} (${platform})`);
+});
+
+applyUser();
 
 // ===== CHECKOUT =====
-document.getElementById('checkoutBtn').addEventListener('click', () => {
-    if (cart.length === 0) {
-        showToast('Your cart is empty!');
-        return;
-    }
-    const username = document.querySelector('.profile-title').textContent;
-    if (username === 'Guest') {
-        showToast('Please login first!');
-        loginModal.classList.add('show');
+$('checkoutBtn').addEventListener('click', () => {
+    if (cart.length === 0) { showToast('Your cart is empty', 'warn'); return; }
+    if (!user) {
+        showToast('Login first so we know who to deliver to', 'warn');
         closeCart();
+        openLogin();
         return;
     }
-    showToast('Redirecting to checkout...');
-    // In production, redirect to payment gateway
+    showToast('Redirecting to secure checkout…');
+    // In production, redirect to the payment gateway here.
 });
+
+// ===== GIFT CARD =====
+$('giftcardForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = $('giftcardMsg');
+    const code = $('giftcardInput').value.trim().toUpperCase();
+    msg.classList.remove('error');
+    if (!code) { msg.textContent = 'Enter a gift card code.'; msg.classList.add('error'); return; }
+    if (!/^[A-Z0-9]{4}(-?[A-Z0-9]{4}){2}$/.test(code)) {
+        msg.textContent = 'That code doesn\'t look right. Format: XXXX-XXXX-XXXX';
+        msg.classList.add('error');
+        return;
+    }
+    msg.textContent = 'Code accepted — balance will apply at checkout.';
+});
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (loginModal.classList.contains('show')) closeLogin();
+    else if (cartSidebar.classList.contains('show')) closeCart();
+});
+
+$('year').textContent = new Date().getFullYear();
 
 </script>
 </body>

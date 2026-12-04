@@ -4,450 +4,561 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soul City | Official Store</title>
+    <meta name="description" content="Official Soul City Minecraft store. Ranks, crate keys and items with instant in-game delivery.">
+    <meta name="theme-color" content="#070b14">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
 </head>
 <body>
 
-<!-- HEADER SPLASH -->
-<div class="header-splash"></div>
+<div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-<!-- HEADER -->
-<header class="main-header">
-    <div class="header-wrapper">
-        <div class="top-bar">
-            <a href="https://discord.gg/SpBXhHTqR" target="_blank" class="back-btn"><i class="mdi mdi-discord"></i> <span>Discord</span></a>
-            <div class="profile-avatar" id="loginBtn">
-                <div class="profile-head">
-                    <div class="profile-avatar-icon">
-                        <i class="mdi mdi-account-circle"></i>
-                    </div>
-                </div>
-                <div class="profile-info">
-                    <p class="profile-title">Guest</p>
-                    <p class="profile-desc">Click to login</p>
-                </div>
-            </div>
-        </div>
-        <div class="header-widgets">
-            <div class="widget server-widget" id="copyIP">
-                <div class="widget-icon"><i class="mdi mdi-play-circle"></i></div>
-                <div class="widget-text">
-                    <p class="widget-title">play.soulcity.fun</p>
-                    <p class="widget-desc">click to copy</p>
-                </div>
-            </div>
-            <div class="header-logo">
-                <a href="/">
-                    <img src="https://via.placeholder.com/150x150/1a1a2e/e94560?text=SC" alt="Logo" class="logo-img">
-                </a>
-            </div>
-            <div class="widget discord-widget">
-                <div class="widget-text">
-                    <a href="https://discord.gg/SpBXhHTqR" target="_blank">
-                        <p class="widget-title">Discord Server</p>
-                        <p class="widget-desc">click to join</p>
-                    </a>
-                </div>
-                <div class="widget-icon"><i class="mdi mdi-discord"></i></div>
-            </div>
+<!-- TOP BAR -->
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="#home" class="brand">
+            <span class="brand-mark"><i class="mdi mdi-fire"></i></span>
+            <span class="brand-text">
+                <strong>Soul City</strong>
+                <small>Official Store</small>
+            </span>
+        </a>
+
+        <button class="ip-pill" id="copyIP" type="button" aria-label="Copy server IP play.soulcity.fun">
+            <span class="ip-dot" aria-hidden="true"></span>
+            <span class="ip-text">play.soulcity.fun</span>
+            <i class="mdi mdi-content-copy" aria-hidden="true"></i>
+        </button>
+
+        <div class="topbar-actions">
+            <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                <i class="mdi mdi-discord"></i><span>Discord</span>
+            </a>
+            <button class="btn btn-ghost btn-sm btn-icon" id="cartTop" type="button" aria-label="Open cart">
+                <i class="mdi mdi-cart-outline"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="profile" id="loginBtn" type="button" aria-haspopup="dialog">
+                <img class="profile-avatar" id="profileAvatar" src="https://crafthead.net/avatar/Steve/40" alt="" width="36" height="36">
+                <span class="profile-text">
+                    <strong class="profile-title">Guest</strong>
+                    <small class="profile-desc">Click to login</small>
+                </span>
+            </button>
         </div>
     </div>
 </header>
 
-<!-- MAIN BODY -->
-<div class="main-wrapper">
-    <div class="body-with-sidebar">
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-inner">
+        <span class="eyebrow"><i class="mdi mdi-lightning-bolt"></i> Instant in-game delivery</span>
+        <h1>Level up your <span class="grad">Soul City</span> adventure</h1>
+        <p>Ranks, crate keys and bundles that support the server and unlock the best survival experience. Delivered to your account within minutes.</p>
+        <div class="hero-cta">
+            <a href="#ranks" class="btn btn-primary btn-lg"><i class="mdi mdi-shield-star"></i> Browse Ranks</a>
+            <a href="#keys" class="btn btn-outline btn-lg"><i class="mdi mdi-key-variant"></i> Crate Keys</a>
+        </div>
+        <div class="hero-stats">
+            <div><strong>12</strong><span>Packages</span></div>
+            <div><strong>1–20<small>min</small></strong><span>Delivery</span></div>
+            <div><strong>24/7</strong><span>Support</span></div>
+        </div>
+    </div>
+</section>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="sidebar-logo">
-                <div class="logo-icon">SC</div>
-                <div class="logo-text">
-                    <h3>Soul City</h3>
-                    <span>Official Store</span>
+<!-- LAYOUT -->
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Store navigation">
+            <a href="#home" class="nav-item active" data-section="home">
+                <i class="mdi mdi-home-variant"></i><span>Home</span>
+            </a>
+            <div class="nav-label">Marketplace</div>
+            <a href="#ranks" class="nav-item" data-section="ranks">
+                <i class="mdi mdi-shield-star"></i><span>Ranks</span><span class="nav-badge">5</span>
+            </a>
+            <a href="#keys" class="nav-item" data-section="keys">
+                <i class="mdi mdi-key-variant"></i><span>Crate Keys</span><span class="nav-badge">4</span>
+            </a>
+            <a href="#items" class="nav-item" data-section="items">
+                <i class="mdi mdi-cube-outline"></i><span>Items</span><span class="nav-badge">3</span>
+            </a>
+            <div class="nav-label">Community</div>
+            <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener" class="nav-item">
+                <i class="mdi mdi-discord"></i><span>Discord</span><i class="mdi mdi-open-in-new nav-ext"></i>
+            </a>
+            <a href="#policy" class="nav-item" data-section="policy">
+                <i class="mdi mdi-file-document-outline"></i><span>Terms &amp; Policy</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-card">
+            <div class="sidebar-card-title"><i class="mdi mdi-gamepad-variant"></i> Join the server</div>
+            <div class="sidebar-row"><span>Java</span><code>play.soulcity.fun</code></div>
+            <div class="sidebar-row"><span>Bedrock</span><code>play.soulcity.fun : 35525</code></div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="content">
+
+        <!-- HOME -->
+        <section id="home" class="section active">
+            <div class="features">
+                <div class="feature">
+                    <i class="mdi mdi-flash feature-icon c-cyan"></i>
+                    <h3>Instant delivery</h3>
+                    <p>Purchases are credited automatically within 1–20 minutes, even while you're online.</p>
+                </div>
+                <div class="feature">
+                    <i class="mdi mdi-shield-check feature-icon c-green"></i>
+                    <h3>Secure checkout</h3>
+                    <p>Payments are handled by our processor. We never see or store your card details.</p>
+                </div>
+                <div class="feature">
+                    <i class="mdi mdi-headset feature-icon c-violet"></i>
+                    <h3>Real support</h3>
+                    <p>Open a ticket on Discord or email us — a staff member answers every request.</p>
                 </div>
             </div>
-            <nav class="sidebar-nav">
-                <a href="javascript:void(0);" class="nav-item active" data-section="home">
-                    <i class="mdi mdi-home"></i>
-                    <span>Home</span>
-                </a>
-                <div class="nav-category">
-                    <span class="category-label">Marketplace</span>
+
+            <div class="section-head">
+                <div>
+                    <h2>Top picks</h2>
+                    <p>The packages players love most.</p>
                 </div>
-                <a href="javascript:void(0);" class="nav-item" data-section="ranks">
-                    <i class="mdi mdi-shield-star"></i>
-                    <span>Ranks</span>
-                    <span class="nav-badge">5</span>
-                </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="keys">
-                    <i class="mdi mdi-key-variant"></i>
-                    <span>Crate Keys</span>
-                    <span class="nav-badge">4</span>
-                </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="items">
-                    <i class="mdi mdi-cube-outline"></i>
-                    <span>Items</span>
-                    <span class="nav-badge">3</span>
-                </a>
-                <div class="nav-divider"></div>
-                <a href="https://discord.gg/SpBXhHTqR" target="_blank" class="nav-item discord-link">
-                    <i class="mdi mdi-discord"></i>
-                    <span>Discord</span>
-                </a>
-                <a href="javascript:void(0);" class="nav-item" data-section="policy">
-                    <i class="mdi mdi-file-document-outline"></i>
-                    <span>Terms & Policy</span>
-                </a>
-            </nav>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-
-            <!-- HOME SECTION -->
-            <section id="home" class="content-section active">
-                <div class="home-splash">
-                    <div class="welcome-text">
-                        <p>Welcome to the official</p>
-                        <h1>SOUL CITY STORE</h1>
+                <a href="#ranks" class="link-arrow">View all <i class="mdi mdi-arrow-right"></i></a>
+            </div>
+            <div class="products-grid picks-grid">
+                <article class="product tier-gold featured">
+                    <span class="badge">Most Popular</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-crown"></i></span>
+                        <div><h3>Celestial</h3><span class="product-cat">Rank</span></div>
                     </div>
+                    <p class="product-desc">Ultimate rank with all perks, custom commands and VIP support.</p>
+                    <div class="product-foot">
+                        <span class="price">$79.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Celestial" data-price="79.99"><i class="mdi mdi-cart-plus"></i> Add</button>
+                    </div>
+                </article>
+                <article class="product tier-pink featured">
+                    <span class="badge">Best Value</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-key-star"></i></span>
+                        <div><h3>Prime Key</h3><span class="product-cat">Crate Key</span></div>
+                    </div>
+                    <p class="product-desc">Guaranteed legendary drops with a chance at mythic items.</p>
+                    <div class="product-foot">
+                        <span class="price">$19.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Prime Key" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add</button>
+                    </div>
+                </article>
+                <article class="product tier-green featured">
+                    <span class="badge">Best Seller</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-map-marker-radius"></i></span>
+                        <div><h3>Claim Blocks</h3><span class="product-cat">Item</span></div>
+                    </div>
+                    <p class="product-desc">Expand your territory with 10,000 extra claim blocks.</p>
+                    <div class="product-foot">
+                        <span class="price">$9.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Claim Blocks" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add</button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="two-col">
+                <div class="panel">
+                    <div class="panel-head"><i class="mdi mdi-account-group"></i><h3>Recent supporters</h3></div>
+                    <div class="payments">
+                        <div class="payment"><img src="https://crafthead.net/avatar/Steve/64" alt="Steve" width="56" height="56"><span>Steve</span></div>
+                        <div class="payment"><img src="https://crafthead.net/avatar/Alex/64" alt="Alex" width="56" height="56"><span>Alex</span></div>
+                        <div class="payment"><img src="https://crafthead.net/avatar/Notch/64" alt="Notch" width="56" height="56"><span>Notch</span></div>
+                        <div class="payment"><img src="https://crafthead.net/avatar/Dream/64" alt="Dream" width="56" height="56"><span>Dream</span></div>
+                        <div class="payment"><img src="https://crafthead.net/avatar/Technoblade/64" alt="Technoblade" width="56" height="56"><span>Technoblade</span></div>
+                    </div>
+                    <p class="muted">Thank you for keeping Soul City online. ❤</p>
                 </div>
-
-                <p class="home-desc">
-                    Welcome to Soul City! We are a community-driven Minecraft server focused on providing the best survival experience. Join us today and start your adventure!
-                    <br><br>
-                    This is the official store page. Select a category from the sidebar to browse available packages. All purchases help keep the server running and support new features.
-                    <br><br>
-                    Server IP: <b>play.soulcity.fun</b><br>Bedrock Port: <b>35525</b>
-                </p>
-
-                <!-- Support -->
-                <div class="info-block">
-                    <h3 class="info-title support"><i class="mdi mdi-help-circle"></i> Support</h3>
-                    <p>Need help before checkout? Join our Discord community or email us. For payment support, submit a ticket on our Discord server.</p>
-                    <div class="support-buttons">
-                        <a href="mailto:support@soulcity.fun" class="btn btn-email"><i class="mdi mdi-email"></i> Email</a>
-                        <a href="https://discord.gg/SpBXhHTqR" class="btn btn-discord"><i class="mdi mdi-discord"></i> Discord</a>
-                    </div>
+                <div class="panel">
+                    <div class="panel-head"><i class="mdi mdi-ticket-percent"></i><h3>Gift card</h3></div>
+                    <p class="muted">Have a code? Redeem it here and the balance applies at checkout.</p>
+                    <form class="giftcard" id="giftcardForm">
+                        <input type="text" id="giftcardInput" placeholder="XXXX-XXXX-XXXX" autocomplete="off" aria-label="Gift card code">
+                        <button type="submit" class="btn btn-primary">Redeem</button>
+                    </form>
+                    <p class="field-msg" id="giftcardMsg" aria-live="polite"></p>
                 </div>
+            </div>
 
-                <!-- Refund Policy -->
-                <div class="info-block">
-                    <h3 class="info-title refund"><i class="mdi mdi-cash-refund"></i> Refund Policy</h3>
-                    <p>All payments are final and non-refundable. Purchases are credited in-game within 1-20 minutes. If not credited, open a support ticket with proof of purchase.</p>
+            <div class="panel">
+                <div class="panel-head"><i class="mdi mdi-help-circle-outline"></i><h3>Frequently asked</h3></div>
+                <div class="faq">
+                    <details open>
+                        <summary>How long does delivery take?</summary>
+                        <p>Purchases are credited in-game within 1–20 minutes. If nothing arrives, open a support ticket on Discord with your proof of purchase.</p>
+                    </details>
+                    <details>
+                        <summary>Can I get a refund?</summary>
+                        <p>All payments are final and non-refundable. Chargebacks result in a permanent ban, so please contact support first if something goes wrong.</p>
+                    </details>
+                    <details>
+                        <summary>Does this work on Bedrock?</summary>
+                        <p>Yes. Log in with your Bedrock gamertag and connect to <b>play.soulcity.fun</b> on port <b>35525</b>.</p>
+                    </details>
+                    <details>
+                        <summary>How do I contact support?</summary>
+                        <p>Join our <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener">Discord</a> and open a ticket, or email <a href="mailto:support@soulcity.fun">support@soulcity.fun</a>.</p>
+                    </details>
                 </div>
+            </div>
+        </section>
 
-                <!-- Recent Payments -->
-                <div class="module recent-payments">
-                    <div class="module-header">
-                        <i class="mdi mdi-account-group"></i>
-                        <p>Recent Payments</p>
-                    </div>
-                    <div class="payments-grid">
-                        <div class="payment-avatar">
-                            <div class="tooltip">Steve</div>
-                            <img src="https://crafthead.net/avatar/Steve" width="64" alt="Steve">
-                        </div>
-                        <div class="payment-avatar">
-                            <div class="tooltip">Alex</div>
-                            <img src="https://crafthead.net/avatar/Alex" width="64" alt="Alex">
-                        </div>
-                        <div class="payment-avatar">
-                            <div class="tooltip">Notch</div>
-                            <img src="https://crafthead.net/avatar/Notch" width="64" alt="Notch">
-                        </div>
-                        <div class="payment-avatar">
-                            <div class="tooltip">Dream</div>
-                            <img src="https://crafthead.net/avatar/Dream" width="64" alt="Dream">
-                        </div>
-                        <div class="payment-avatar">
-                            <div class="tooltip">Technoblade</div>
-                            <img src="https://crafthead.net/avatar/Technoblade" width="64" alt="Technoblade">
-                        </div>
-                    </div>
+        <!-- RANKS -->
+        <section id="ranks" class="section">
+            <div class="section-head">
+                <div>
+                    <h2><i class="mdi mdi-shield-star"></i> Ranks</h2>
+                    <p>Permanent upgrades. Each rank includes everything from the tier below.</p>
                 </div>
+            </div>
+            <div class="products-grid">
+                <article class="product tier-green">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-star-outline"></i></span>
+                        <div><h3>VIP</h3><span class="product-cat">Starter rank</span></div>
+                    </div>
+                    <p class="product-desc">Starter perks including /fly in spawn, a colored name and 3 homes.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> /fly in spawn</li>
+                        <li><i class="mdi mdi-check"></i> Colored name</li>
+                        <li><i class="mdi mdi-check"></i> 3 homes</li>
+                        <li><i class="mdi mdi-check"></i> /kit vip</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$9.99</span>
+                        <button class="btn btn-primary btn-add" data-product="VIP" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-blue">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-star-half-full"></i></span>
+                        <div><h3>MVP</h3><span class="product-cat">Enhanced rank</span></div>
+                    </div>
+                    <p class="product-desc">More homes, particle effects and priority queue on busy nights.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All VIP perks</li>
+                        <li><i class="mdi mdi-check"></i> 5 homes</li>
+                        <li><i class="mdi mdi-check"></i> Particle effects</li>
+                        <li><i class="mdi mdi-check"></i> Priority queue</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$19.99</span>
+                        <button class="btn btn-primary btn-add" data-product="MVP" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-violet">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-sword-cross"></i></span>
+                        <div><h3>Titan</h3><span class="product-cat">Powerful rank</span></div>
+                    </div>
+                    <p class="product-desc">Custom join messages, pets and extra claim blocks.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All MVP perks</li>
+                        <li><i class="mdi mdi-check"></i> 10 homes</li>
+                        <li><i class="mdi mdi-check"></i> Custom join message</li>
+                        <li><i class="mdi mdi-check"></i> Pet system</li>
+                        <li><i class="mdi mdi-check"></i> +5,000 claim blocks</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$29.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Titan" data-price="29.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-pink">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-rocket-launch"></i></span>
+                        <div><h3>Cosmic</h3><span class="product-cat">Elite rank</span></div>
+                    </div>
+                    <p class="product-desc">/nick, disguises and access to exclusive areas.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All Titan perks</li>
+                        <li><i class="mdi mdi-check"></i> Unlimited homes</li>
+                        <li><i class="mdi mdi-check"></i> /nick command</li>
+                        <li><i class="mdi mdi-check"></i> Disguise system</li>
+                        <li><i class="mdi mdi-check"></i> Exclusive areas</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$49.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Cosmic" data-price="49.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-gold featured">
+                    <span class="badge">Most Popular</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-crown"></i></span>
+                        <div><h3>Celestial</h3><span class="product-cat">Ultimate rank</span></div>
+                    </div>
+                    <p class="product-desc">Everything unlocked, custom commands and VIP support.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All Cosmic perks</li>
+                        <li><i class="mdi mdi-check"></i> Custom commands</li>
+                        <li><i class="mdi mdi-check"></i> VIP support</li>
+                        <li><i class="mdi mdi-check"></i> Exclusive cosmetics</li>
+                        <li><i class="mdi mdi-check"></i> Everything unlocked</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$79.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Celestial" data-price="79.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-                <!-- Giftcard -->
-                <div class="module">
-                    <div class="module-header">
-                        <i class="mdi mdi-ticket-percent"></i>
-                        <p>Giftcard</p>
-                    </div>
-                    <div class="giftcard-body">
-                        <input type="text" placeholder="Enter giftcard code">
-                        <button class="btn btn-check">Check</button>
-                    </div>
+        <!-- KEYS -->
+        <section id="keys" class="section">
+            <div class="section-head">
+                <div>
+                    <h2><i class="mdi mdi-key-variant"></i> Crate Keys</h2>
+                    <p>Open crates at spawn for a chance at rare gear, spawners and cosmetics.</p>
                 </div>
-            </section>
+            </div>
+            <div class="products-grid">
+                <article class="product tier-green">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-key-outline"></i></span>
+                        <div><h3>Spawner Key</h3><span class="product-cat">Common – Rare</span></div>
+                    </div>
+                    <p class="product-desc">Common to rare rewards including spawners and tools.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Common–Rare drops</li>
+                        <li><i class="mdi mdi-check"></i> Spawner chances</li>
+                        <li><i class="mdi mdi-check"></i> Tool rewards</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$4.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Spawner Key" data-price="4.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-blue">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-key"></i></span>
+                        <div><h3>Supreme Key</h3><span class="product-cat">Rare – Epic</span></div>
+                    </div>
+                    <p class="product-desc">Better odds with rare to epic drops including enchanted gear.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Rare–Epic drops</li>
+                        <li><i class="mdi mdi-check"></i> Enchanted gear</li>
+                        <li><i class="mdi mdi-check"></i> Special items</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$9.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Supreme Key" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-violet">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-diamond-stone"></i></span>
+                        <div><h3>Amethyst Key</h3><span class="product-cat">Epic – Legendary</span></div>
+                    </div>
+                    <p class="product-desc">Premium key with epic to legendary drops and exclusive cosmetics.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Epic–Legendary drops</li>
+                        <li><i class="mdi mdi-check"></i> Exclusive cosmetics</li>
+                        <li><i class="mdi mdi-check"></i> Rare artifacts</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$14.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Amethyst Key" data-price="14.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-pink featured">
+                    <span class="badge">Best Value</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-key-star"></i></span>
+                        <div><h3>Prime Key</h3><span class="product-cat">Legendary – Mythic</span></div>
+                    </div>
+                    <p class="product-desc">Ultimate key with guaranteed legendary drops and unique items.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Legendary guaranteed</li>
+                        <li><i class="mdi mdi-check"></i> Unique items only</li>
+                        <li><i class="mdi mdi-check"></i> Mythic chance</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$19.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Prime Key" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-            <!-- RANKS SECTION -->
-            <section id="ranks" class="content-section">
-                <h2 class="section-title"><i class="mdi mdi-shield-star"></i> Ranks</h2>
-                <p class="section-desc">Unlock exclusive perks and abilities with our ranks!</p>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">VIP</h3>
-                            <span class="product-price">$9.99</span>
-                        </div>
-                        <p class="product-desc">Basic rank with starter perks including /fly in spawn, colored name, and 3 homes.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> /fly in spawn</li>
-                            <li><i class="mdi mdi-check"></i> Colored name</li>
-                            <li><i class="mdi mdi-check"></i> 3 homes</li>
-                            <li><i class="mdi mdi-check"></i> /kit vip</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="VIP" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">MVP</h3>
-                            <span class="product-price">$19.99</span>
-                        </div>
-                        <p class="product-desc">Enhanced rank with more homes, particle effects, and priority queue.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All VIP perks</li>
-                            <li><i class="mdi mdi-check"></i> 5 homes</li>
-                            <li><i class="mdi mdi-check"></i> Particle effects</li>
-                            <li><i class="mdi mdi-check"></i> Priority queue</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="MVP" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Titan</h3>
-                            <span class="product-price">$29.99</span>
-                        </div>
-                        <p class="product-desc">Powerful rank with custom join messages, pets, and extra claim blocks.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All MVP perks</li>
-                            <li><i class="mdi mdi-check"></i> 10 homes</li>
-                            <li><i class="mdi mdi-check"></i> Custom join msg</li>
-                            <li><i class="mdi mdi-check"></i> Pet system</li>
-                            <li><i class="mdi mdi-check"></i> +5000 claim blocks</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Titan" data-price="29.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Cosmic</h3>
-                            <span class="product-price">$49.99</span>
-                        </div>
-                        <p class="product-desc">Elite rank with /nick, disguise, and access to exclusive areas.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All Titan perks</li>
-                            <li><i class="mdi mdi-check"></i> Unlimited homes</li>
-                            <li><i class="mdi mdi-check"></i> /nick command</li>
-                            <li><i class="mdi mdi-check"></i> Disguise system</li>
-                            <li><i class="mdi mdi-check"></i> Exclusive areas</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Cosmic" data-price="49.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card featured">
-                        <div class="featured-badge">Most Popular</div>
-                        <div class="product-header">
-                            <h3 class="product-name">Celestial</h3>
-                            <span class="product-price">$79.99</span>
-                        </div>
-                        <p class="product-desc">Ultimate rank with all perks, custom commands, and VIP support.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All Cosmic perks</li>
-                            <li><i class="mdi mdi-check"></i> Custom commands</li>
-                            <li><i class="mdi mdi-check"></i> VIP support</li>
-                            <li><i class="mdi mdi-check"></i> Exclusive cosmetics</li>
-                            <li><i class="mdi mdi-check"></i> Everything unlocked</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Celestial" data-price="79.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
+        <!-- ITEMS -->
+        <section id="items" class="section">
+            <div class="section-head">
+                <div>
+                    <h2><i class="mdi mdi-cube-outline"></i> Items</h2>
+                    <p>Essential bundles to boost your survival run.</p>
                 </div>
-            </section>
+            </div>
+            <div class="products-grid">
+                <article class="product tier-blue">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-pickaxe"></i></span>
+                        <div><h3>Starter Kit</h3><span class="product-cat">Bundle</span></div>
+                    </div>
+                    <p class="product-desc">Everything you need to get started with diamond tools and armor.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> Diamond tools set</li>
+                        <li><i class="mdi mdi-check"></i> Diamond armor</li>
+                        <li><i class="mdi mdi-check"></i> 64 cooked steak</li>
+                        <li><i class="mdi mdi-check"></i> 32 torches</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$4.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Starter Kit" data-price="4.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-violet">
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-sprout"></i></span>
+                        <div><h3>Farm Bundle</h3><span class="product-cat">Bundle</span></div>
+                    </div>
+                    <p class="product-desc">Premium farming supplies with rare seeds and enchanted tools.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> All crop seeds</li>
+                        <li><i class="mdi mdi-check"></i> Enchanted hoe</li>
+                        <li><i class="mdi mdi-check"></i> Bone meal ×64</li>
+                        <li><i class="mdi mdi-check"></i> Auto-farm design</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$7.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Farm Bundle" data-price="7.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+                <article class="product tier-green featured">
+                    <span class="badge">Best Seller</span>
+                    <div class="product-top">
+                        <span class="product-icon"><i class="mdi mdi-map-marker-radius"></i></span>
+                        <div><h3>Claim Blocks</h3><span class="product-cat">Stackable</span></div>
+                    </div>
+                    <p class="product-desc">Expand your territory with 10,000 extra claim blocks.</p>
+                    <ul class="perks">
+                        <li><i class="mdi mdi-check"></i> +10,000 claim blocks</li>
+                        <li><i class="mdi mdi-check"></i> Instant delivery</li>
+                        <li><i class="mdi mdi-check"></i> Stackable purchase</li>
+                    </ul>
+                    <div class="product-foot">
+                        <span class="price">$9.99</span>
+                        <button class="btn btn-primary btn-add" data-product="Claim Blocks" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to cart</button>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-            <!-- KEYS SECTION -->
-            <section id="keys" class="content-section">
-                <h2 class="section-title"><i class="mdi mdi-key-variant"></i> Crate Keys</h2>
-                <p class="section-desc">Open crates for a chance to win rare items and rewards!</p>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Spawner Key</h3>
-                            <span class="product-price">$4.99</span>
-                        </div>
-                        <p class="product-desc">Basic crate key with common to rare rewards including spawners and tools.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Common-Rare drops</li>
-                            <li><i class="mdi mdi-check"></i> Spawner chances</li>
-                            <li><i class="mdi mdi-check"></i> Tool rewards</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Spawner Key" data-price="4.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Supreme Key</h3>
-                            <span class="product-price">$9.99</span>
-                        </div>
-                        <p class="product-desc">Better odds with rare to epic drops including enchanted gear.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Rare-Epic drops</li>
-                            <li><i class="mdi mdi-check"></i> Enchanted gear</li>
-                            <li><i class="mdi mdi-check"></i> Special items</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Supreme Key" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Amethyst Key</h3>
-                            <span class="product-price">$14.99</span>
-                        </div>
-                        <p class="product-desc">Premium key with epic to legendary drops and exclusive cosmetics.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Epic-Legendary drops</li>
-                            <li><i class="mdi mdi-check"></i> Exclusive cosmetics</li>
-                            <li><i class="mdi mdi-check"></i> Rare artifacts</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Amethyst Key" data-price="14.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card featured">
-                        <div class="featured-badge">Best Value</div>
-                        <div class="product-header">
-                            <h3 class="product-name">Prime Key</h3>
-                            <span class="product-price">$19.99</span>
-                        </div>
-                        <p class="product-desc">Ultimate key with guaranteed legendary drops and unique items.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Legendary guaranteed</li>
-                            <li><i class="mdi mdi-check"></i> Unique items only</li>
-                            <li><i class="mdi mdi-check"></i> Mythic chance</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Prime Key" data-price="19.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
+        <!-- POLICY -->
+        <section id="policy" class="section">
+            <div class="section-head">
+                <div>
+                    <h2><i class="mdi mdi-file-document-outline"></i> Terms &amp; Policy</h2>
+                    <p>Please read before purchasing.</p>
                 </div>
-            </section>
-
-            <!-- ITEMS SECTION -->
-            <section id="items" class="content-section">
-                <h2 class="section-title"><i class="mdi mdi-cube-outline"></i> Items</h2>
-                <p class="section-desc">Get essential items to boost your gameplay!</p>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Starter Kit</h3>
-                            <span class="product-price">$4.99</span>
-                        </div>
-                        <p class="product-desc">Everything you need to get started with diamond tools and armor.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> Diamond tools set</li>
-                            <li><i class="mdi mdi-check"></i> Diamond armor</li>
-                            <li><i class="mdi mdi-check"></i> 64 cooked steak</li>
-                            <li><i class="mdi mdi-check"></i> 32 torches</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Starter Kit" data-price="4.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-header">
-                            <h3 class="product-name">Farm Bundle</h3>
-                            <span class="product-price">$7.99</span>
-                        </div>
-                        <p class="product-desc">Premium farming supplies with rare seeds and enchanted tools.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> All crop seeds</li>
-                            <li><i class="mdi mdi-check"></i> Enchanted hoe</li>
-                            <li><i class="mdi mdi-check"></i> Bone meal x64</li>
-                            <li><i class="mdi mdi-check"></i> Auto-farm design</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Farm Bundle" data-price="7.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                    <div class="product-card featured">
-                        <div class="featured-badge">Best Seller</div>
-                        <div class="product-header">
-                            <h3 class="product-name">Claim Blocks</h3>
-                            <span class="product-price">$9.99</span>
-                        </div>
-                        <p class="product-desc">Expand your territory with 10,000 extra claim blocks.</p>
-                        <ul class="product-perks">
-                            <li><i class="mdi mdi-check"></i> +10,000 claim blocks</li>
-                            <li><i class="mdi mdi-check"></i> Instant delivery</li>
-                            <li><i class="mdi mdi-check"></i> Stackable purchase</li>
-                        </ul>
-                        <button class="btn btn-add-cart" data-product="Claim Blocks" data-price="9.99"><i class="mdi mdi-cart-plus"></i> Add to Cart</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- POLICY SECTION -->
-            <section id="policy" class="content-section">
-                <h2 class="section-title"><i class="mdi mdi-file-document-outline"></i> Terms & Policy</h2>
-                <div class="info-block">
-                    <h3 class="info-title support"><i class="mdi mdi-information"></i> Terms of Service</h3>
-                    <p>By purchasing from our store, you agree to the following terms:</p>
-                    <ul style="margin-top: 10px; padding-left: 20px; line-height: 2;">
-                        <li>All purchases are final and non-refundable</li>
-                        <li>Items are delivered within 1-20 minutes</li>
-                        <li>Chargebacks will result in a permanent ban</li>
-                        <li>We reserve the right to modify prices at any time</li>
-                        <li>Virtual items have no real-world monetary value</li>
+            </div>
+            <div class="two-col">
+                <div class="panel">
+                    <div class="panel-head"><i class="mdi mdi-information-outline"></i><h3>Terms of Service</h3></div>
+                    <p class="muted">By purchasing from our store, you agree to the following:</p>
+                    <ul class="policy-list">
+                        <li><i class="mdi mdi-circle-small"></i> All purchases are final and non-refundable</li>
+                        <li><i class="mdi mdi-circle-small"></i> Items are delivered within 1–20 minutes</li>
+                        <li><i class="mdi mdi-circle-small"></i> Chargebacks will result in a permanent ban</li>
+                        <li><i class="mdi mdi-circle-small"></i> We reserve the right to modify prices at any time</li>
+                        <li><i class="mdi mdi-circle-small"></i> Virtual items have no real-world monetary value</li>
                     </ul>
                 </div>
-                <div class="info-block">
-                    <h3 class="info-title refund"><i class="mdi mdi-shield-check"></i> Privacy Policy</h3>
-                    <p>We collect minimal data necessary to process your order. Your payment information is handled securely by our payment processor and is never stored on our servers.</p>
+                <div class="panel">
+                    <div class="panel-head"><i class="mdi mdi-shield-lock-outline"></i><h3>Privacy Policy</h3></div>
+                    <p class="muted">We collect only the data needed to process your order. Payment information is handled securely by our payment processor and is never stored on our servers.</p>
+                    <div class="support-row">
+                        <a href="mailto:support@soulcity.fun" class="btn btn-outline"><i class="mdi mdi-email-outline"></i> Email support</a>
+                        <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener" class="btn btn-discord"><i class="mdi mdi-discord"></i> Open a ticket</a>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-        </main>
-    </div>
+    </main>
 </div>
 
-<!-- CART SIDEBAR -->
-<div class="cart-overlay" id="cartOverlay"></div>
-<div class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-        <h3><i class="mdi mdi-cart"></i> Shopping Cart</h3>
-        <button class="cart-close" id="cartClose"><i class="mdi mdi-close"></i></button>
-    </div>
-    <div class="cart-items" id="cartItems">
-        <p class="cart-empty">Your cart is empty</p>
-    </div>
-    <div class="cart-footer">
-        <div class="cart-total">
-            <span>Total:</span>
-            <span id="cartTotal">$0.00</span>
+<footer class="footer">
+    <div class="footer-inner">
+        <span>© <span id="year"></span> Soul City. Not affiliated with Mojang or Microsoft.</span>
+        <div class="footer-links">
+            <a href="#policy">Terms</a>
+            <a href="#policy">Privacy</a>
+            <a href="https://discord.gg/SpBXhHTqR" target="_blank" rel="noopener">Discord</a>
         </div>
-        <button class="btn btn-checkout" id="checkoutBtn"><i class="mdi mdi-credit-card"></i> Checkout</button>
     </div>
-</div>
+</footer>
 
-<!-- CART FLOATING BUTTON -->
-<button class="cart-float" id="cartFloat">
-    <i class="mdi mdi-cart"></i>
-    <span class="cart-count" id="cartCount">0</span>
+<!-- CART DRAWER -->
+<div class="overlay" id="cartOverlay"></div>
+<aside class="drawer" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-head">
+        <h3 id="cartTitle"><i class="mdi mdi-cart-outline"></i> Your cart</h3>
+        <button class="icon-btn" id="cartClose" type="button" aria-label="Close cart"><i class="mdi mdi-close"></i></button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+        <div class="cart-row"><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div>
+        <button class="btn btn-primary btn-lg btn-block" id="checkoutBtn" type="button"><i class="mdi mdi-lock-outline"></i> Secure checkout</button>
+        <p class="muted small"><i class="mdi mdi-flash"></i> Delivered in-game within minutes</p>
+    </div>
+</aside>
+
+<!-- FLOATING CART -->
+<button class="cart-float" id="cartFloat" type="button" aria-label="Open cart">
+    <i class="mdi mdi-cart-outline"></i>
+    <span class="cart-count" id="cartCountFloat">0</span>
 </button>
 
 <!-- LOGIN MODAL -->
-<div class="modal-overlay" id="loginModal">
+<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-hidden="true">
     <div class="modal">
-        <div class="modal-header">
-            <h3>Login to Continue</h3>
-            <button class="modal-close" id="modalClose"><i class="mdi mdi-close"></i></button>
+        <div class="modal-head">
+            <h3 id="loginTitle">Who are we delivering to?</h3>
+            <button class="icon-btn" id="modalClose" type="button" aria-label="Close"><i class="mdi mdi-close"></i></button>
         </div>
-        <div class="modal-body">
-            <div class="platform-tabs">
-                <button class="tab active" id="tabJava">Java</button>
-                <button class="tab" id="tabBedrock">Bedrock</button>
+        <form class="modal-body" id="loginForm" novalidate>
+            <div class="tabs" role="tablist">
+                <button type="button" class="tab active" id="tabJava" role="tab" aria-selected="true"><i class="mdi mdi-desktop-classic"></i> Java</button>
+                <button type="button" class="tab" id="tabBedrock" role="tab" aria-selected="false"><i class="mdi mdi-cellphone"></i> Bedrock</button>
             </div>
-            <input type="text" id="usernameInput" placeholder="Enter your username" maxlength="16">
-            <p class="login-hint">Usernames are case sensitive, no spaces allowed.</p>
-            <p class="login-error" id="loginError"></p>
-            <button class="btn btn-login" id="submitLogin">Login</button>
-        </div>
+            <div class="login-preview">
+                <img id="loginPreview" src="https://crafthead.net/avatar/Steve/64" alt="" width="56" height="56">
+                <div>
+                    <strong id="loginPreviewName">Your username</strong>
+                    <small>Usernames are case sensitive, no spaces.</small>
+                </div>
+            </div>
+            <input type="text" id="usernameInput" placeholder="Enter your Java username" maxlength="16" autocomplete="off" aria-label="Minecraft username">
+            <p class="field-msg error" id="loginError" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitLogin">Continue</button>
+        </form>
     </div>
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast">
-    <span id="toastMsg">Copied to clipboard!</span>
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="mdi mdi-check-circle" id="toastIcon"></i>
+    <span id="toastMsg"></span>
 </div>
 
 <script src="script.js"></script>
